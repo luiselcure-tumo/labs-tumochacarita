@@ -211,11 +211,24 @@ function isAlreadyInscripto(dni, labId) {
     return getLocalInscripciones().some(item => cleanDoc(item.dni) === cleanedDNI && item.labId === labId);
 }
 
-const EVENT_DAYS = ["Lun 14", "Mar 15", "Mié 16", "Jue 17"];
+// Each week has its own page (body data-week) listing only its comisiones
+const WEEKS = [
+    { id: "9-10", page: "semana-9-10.html", days: ["Mié 9", "Jue 10"] },
+    { id: "14-17", page: "semana-14-17.html", days: ["Lun 14", "Mar 15", "Mié 16", "Jue 17"] }
+];
 
-// Lun Mar Mié Jue strip of the event days with the comision's days highlighted
+function weekOf(comision) {
+    return WEEKS.find(w => comision.dias.some(d => w.days.includes(d))) || WEEKS[WEEKS.length - 1];
+}
+
+// Page that lists the lab: the week of the given comision, or of its first one
+function labPageUrl(lab, comision = lab.comisiones[0]) {
+    return `${weekOf(comision).page}#lab=${encodeURIComponent(lab.id)}`;
+}
+
+// Strip with the days of the comision's week, the comision's days highlighted
 function comisionDaysHtml(comision) {
-    const cells = EVENT_DAYS.map(d => {
+    const cells = weekOf(comision).days.map(d => {
         const [dow, num] = d.split(" ");
         const on = comision.dias.includes(d);
         return `<span class="com-day${on ? " is-on" : ""}"><small>${escapeHtml(dow)}</small><b>${escapeHtml(num)}</b></span>`;

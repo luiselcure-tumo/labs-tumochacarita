@@ -1,5 +1,5 @@
 // ==========================================================
-// TUMO Chacarita Flash Labs — Cartelera (index.html)
+// TUMO Chacarita Flash Labs — Cartelera (semana-*.html) y home
 // Carga data_de_labs.json, gestiona filtros, animaciones individuales por taller,
 // cálculo de cupos ("Disponible" / "No disponible") y modal de detalle.
 // ==========================================================
@@ -540,30 +540,6 @@ function initPanel() {
     });
 }
 
-// Week buttons in the hero open their dialog
-function initWeekPanels() {
-    $$("[data-open-week]").forEach(btn => {
-        btn.addEventListener("click", () => document.getElementById(btn.dataset.openWeek).showModal());
-    });
-    $$(".week-panel").forEach(panel => {
-        $("[data-week-close]", panel).addEventListener("click", () => panel.close());
-        const link = $("[data-week-link]", panel);
-        if (link) link.addEventListener("click", (e) => {
-            e.preventDefault();
-            panel.close();
-            history.pushState(null, "", link.hash);
-            // close() gives focus back to the hero button, so scroll afterwards
-            $(link.hash).scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" });
-        });
-        panel.addEventListener("click", (e) => {
-            if (e.target !== panel) return;
-            const r = panel.getBoundingClientRect();
-            const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-            if (!inside) panel.close();
-        });
-    });
-}
-
 // Consulta de estado de inscripción en la sección FAQ
 async function fetchInscripciones(dni, correo) {
     if (!GOOGLE_SCRIPT_URL) {
@@ -633,7 +609,7 @@ async function getRawLabs() {
 }
 
 // Carga principal de datos
-// index.html#lab=<id> opens that lab's detail (the form links here to change comision).
+// semana-*.html#lab=<id> opens that lab's detail (the form links here to change comision).
 function openPanelFromHash() {
     const match = location.hash.match(/^#lab=(.+)$/);
     if (!match) return;
@@ -644,12 +620,27 @@ function openPanelFromHash() {
     openPanel(id);
 }
 
+// Old shared links pointed at the cartelera on the home page.
+function redirectOldLinks(labs) {
+    const match = location.hash.match(/^#lab=(.+)$/);
+    const lab = match && labs.find(l => l.id === decodeURIComponent(match[1]));
+    if (lab) location.replace(labPageUrl(lab));
+    else if (location.hash === "#actividades") location.replace("semana-14-17.html#actividades");
+}
+
+// Keeps only the comisiones of the given week, and the labs that have any.
+function labsOfWeek(labs, weekId) {
+    return labs
+        .map(l => ({ ...l, comisiones: l.comisiones.filter(c => weekOf(c).id === weekId) }))
+        .filter(l => l.comisiones.length);
+}
+
 async function initCartelera() {
+    const weekId = document.body.dataset.week;
     initPanel();
-    initWeekPanels();
     initStatusChecker();
 
-    const countsRequest = fetchRemoteCounts();
+    const countsRequest = weekId ? fetchRemoteCounts() : null;
 
     try {
         const rawData = await getRawLabs();
@@ -665,6 +656,20 @@ async function initCartelera() {
         if (previewTitle) {
             previewTitle.textContent = `${allLabs.length} Propuestas Creativas`;
         }
+
+        if (!weekId) {
+            redirectOldLinks(allLabs);
+            return;
+        }
+
+        allLabs = labsOfWeek(allLabs, weekId);
+        if (!allLabs.length) {
+            const wrap = $("[data-lab-cards]");
+            wrap.removeAttribute("aria-busy");
+            wrap.innerHTML = '<p class="cartelera-msg">La oferta de Flash Labs estará disponible próximamente.</p>';
+            return;
+        }
+        $$("[data-cartelera-tools]").forEach(el => { el.hidden = false; });
 
         renderFilters();
         renderCards();

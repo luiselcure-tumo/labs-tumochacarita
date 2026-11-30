@@ -166,6 +166,8 @@ h3 { font-size: 1.25rem; font-weight: 800; }
     transition: color 0.15s ease;
 }
 .nav__links a:hover { color: var(--green-primary); }
+.nav__links a { white-space: nowrap; }
+.nav__links a[aria-current] { text-decoration: underline; text-decoration-color: var(--green-primary); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
 .nav__actions {
     display: flex;
@@ -1590,13 +1592,20 @@ html[data-theme="green"] dialog {
 
 /* Responsive */
 @media (max-width: 960px) {
+    /* The links take a second row */
+    .nav { flex-wrap: wrap; row-gap: 0.2rem; }
+    .nav__logo { flex: 1 1 0; min-width: 0; }
+    .nav__logo .logo-img { max-width: 100%; }
+    .nav__links { order: 1; width: 100%; justify-content: center; }
+    .nav__links a { padding-block: 0.6rem; }
+    main [id] { scroll-margin-top: 130px; }
     .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     .hero__text { align-items: center; text-align: center; }
     .split { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (max-width: 640px) {
-    .nav__links { display: none; }
+    .nav__links a:not(.nav__week) { display: none; }
     .hero__actions { width: 100%; }
     .hero__actions .btn { padding-inline: 1em; }
     .cards { grid-template-columns: 1fr; }
@@ -1826,34 +1835,22 @@ button.card__com[aria-checked="true"] .card__com-num::after {
 .lab-panel.fit-6 .card__coms { gap: 0.25rem; }
 .lab-panel.fit-6 .card__com { padding-block: 0.25rem; }
 
-/* ---------- Week detail dialogs (hero buttons) ---------- */
-.week-panel {
-    color: var(--ink);
+/* ---------- Week page header ---------- */
+.week-hero {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0;
+    text-align: center;
+    font-size: 1.15rem;
     line-height: 1.55;
-    font-size: 1.05rem;
-    max-height: calc(100dvh - 2rem);
-    overflow-y: auto;
 }
-.week-panel > p { margin-bottom: 1rem; }
-.week-panel > p:last-child { margin-bottom: 0; }
-.week-panel > .kicker { margin: 0 3rem 0.4rem 0; }
-.week-panel__title { margin-bottom: 1rem; color: var(--green-dark); }
-.week-panel__link { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
-.week-panel__soon { padding: 0.8rem 1rem; border-radius: 16px; background: #e4f5e2; color: #294a26; font-weight: 700; }
-.week-panel__close {
-    position: absolute;
-    top: 1.2rem;
-    right: 1.2rem;
-    width: 44px;
-    height: 44px;
-    border: none;
-    border-radius: 50%;
-    background: #e4f5e2;
-    color: #111111;
-    font: 900 1.1rem var(--font);
-    cursor: pointer;
-}
-html[data-theme="green"] .week-panel__title { color: #ffffff; }
+.week-hero > p { margin-bottom: 1rem; }
+.week-hero__title { margin: 0.4rem 0 1.2rem; font-size: clamp(2.2rem, 6vw, 3.8rem); color: var(--green-dark); }
+.week-hero__link { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="green"] .week-hero__title { color: #ffffff; }
+
+.cartelera-msg { grid-column: 1 / -1; text-align: center; font-size: 1.15rem; font-weight: 700; }
+h2[hidden] { display: none; }
 
 /* Hero on the green theme */
 .hero__logo--light { display: none; }

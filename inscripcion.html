@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=20261130b">
-    <script src="theme.js?v=20261130b"></script>
+    <link rel="stylesheet" href="style.css?v=20261130e">
+    <script src="theme.js?v=20261130e"></script>
 </head>
 <body class="page-form">
 
@@ -26,7 +26,7 @@
             <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a fondo verde Chacarita">
                 <span class="theme-toggle__dot"></span>
             </button>
-            <a href="index.html#actividades" class="btn btn--ghost btn--sm">← Cartelera</a>
+            <a href="index.html#semanas" data-cartelera-link class="btn btn--ghost btn--sm">← Cartelera</a>
         </div>
     </header>
 
@@ -45,7 +45,7 @@
         <section class="signup__block" data-view="message" hidden style="max-width: 640px; margin: 0 auto; text-align: center;">
             <p class="signup__msg" data-message style="font-size: 1.1rem; margin-bottom: 1.5rem;"></p>
             <div data-message-actions style="display: flex; justify-content: center; gap: 1rem;">
-                <a href="index.html#actividades" class="btn btn--green">Ver la cartelera</a>
+                <a href="index.html#semanas" data-cartelera-link class="btn btn--green">Ver la cartelera</a>
             </div>
         </section>
 
@@ -56,7 +56,7 @@
             <section class="chosen-card" data-chosen>
                 <div class="chosen-card__head">
                     <span class="lab-panel__label">Estás solicitando vacante en</span>
-                    <a href="index.html#actividades" class="chosen-card__link">Cambiar taller</a>
+                    <a href="index.html#semanas" data-cartelera-link class="chosen-card__link">Cambiar taller</a>
                 </div>
                 <div class="card__discipline-badge" data-chosen-badge></div>
                 <h2 class="chosen-card__title" data-chosen-name></h2>
@@ -66,13 +66,13 @@
                 </div>
 
                 <div class="alert-full" data-chosen-full hidden>
-                    ⚠️ Esta comisión ya alcanzó el cupo máximo de participantes. <a href="index.html#actividades" data-change-comision>Elegí otra comisión</a>.
+                    ⚠️ Esta comisión ya alcanzó el cupo máximo de participantes. <a href="index.html#semanas" data-change-comision>Elegí otra comisión</a>.
                 </div>
 
                 <div>
                     <div class="chosen-card__head">
                         <span class="lab-panel__label">Tu comisión</span>
-                        <a href="index.html#actividades" class="chosen-card__link" data-change-comision>Cambiar comisión</a>
+                        <a href="index.html#semanas" class="chosen-card__link" data-change-comision>Cambiar comisión</a>
                     </div>
                     <div data-chosen-horario></div>
                 </div>
@@ -143,7 +143,7 @@
             <p style="font-size: 0.95rem; color: var(--muted); margin-bottom: 2rem;">
                 Te enviaremos la confirmación definitiva por correo electrónico a tu casilla de TUMO antes del inicio del taller.
             </p>
-            <a href="index.html#actividades" class="btn btn--green btn--lg">Volver a la cartelera</a>
+            <a href="index.html#semanas" data-cartelera-link class="btn btn--green btn--lg">Volver a la cartelera</a>
         </section>
 
     </main>
@@ -160,9 +160,9 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="config.js?v=20261130b"></script>
-    <script src="data_de_labs.js?v=20261130b"></script>
-    <script src="form.js?v=20261130b"></script>
+    <script src="config.js?v=20261130e"></script>
+    <script src="data_de_labs.js?v=20261130e"></script>
+    <script src="form.js?v=20261130e"></script>
 
 </body>
 </html>

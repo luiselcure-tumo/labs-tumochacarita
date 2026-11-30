@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 9 - 10 de diciembre · TUMO Chacarita</title>
+    <meta name="description" content="TUMO Land y Flash Labs el 9 y 10 de diciembre en TUMO Chacarita.">
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=20261130e">
+    <script src="theme.js?v=20261130e"></script>
+</head>
+<body data-week="9-10">
+
+    <!-- NAVEGACIÓN -->
+    <header class="nav">
+        <a href="index.html" class="nav__logo" aria-label="TUMO Chacarita — volver al inicio">
+            <img class="logo-img logo-img--dark" src="assets/TUMO_BuenosAires_Chacarita_Logo_Dark.png" alt="TUMO Chacarita">
+            <img class="logo-img logo-img--light" src="assets/Chacarita_Logo_Light.png" alt="TUMO Chacarita">
+        </a>
+        <nav class="nav__links" aria-label="Secciones">
+            <a href="index.html#que-es">Qué es</a>
+            <a class="nav__week" href="semana-9-10.html" aria-current="page">Semana 9 - 10</a>
+            <a class="nav__week" href="semana-14-17.html">Semana 14 - 17</a>
+            <a href="index.html#faq">Preguntas frecuentes</a>
+        </nav>
+        <div class="nav__actions">
+            <!-- Conmutador de Tema: Fondo claro ↔ Fondo Verde Chacarita -->
+            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a fondo verde Chacarita">
+                <span class="theme-toggle__dot"></span>
+            </button>
+            <a href="#actividades" class="btn btn--green btn--sm">Inscribite</a>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ENCABEZADO DE LA SEMANA -->
+        <section class="week-hero">
+            <p class="kicker">Semana 9 - 10 de diciembre</p>
+            <h1 class="week-hero__title">TUMO Land + Flash Labs</h1>
+            <p>En tu horario habitual vas a poder disfrutar de <strong>TUMO Land</strong>: juegos, actividades y otras propuestas dirigidas por los coaches para seguir aprendiendo y jugando en el mundo TUMO.</p>
+            <p>Además, entre las 12 y las 16 h, vamos a tener <strong>Flash Labs</strong>, que fusionan 2 disciplinas.</p>
+        </section>
+
+        <!-- CARTELERA DE ACTIVIDADES -->
+        <section class="section" id="actividades">
+            <div class="cartelera-header">
+                <p class="kicker">Cartelera Diciembre 2026</p>
+                <h2 data-cartelera-tools hidden>Elegí tu <span class="mark-stroke">propuesta</span></h2>
+                <p class="section__lead" data-cartelera-tools hidden>
+                    Explorá los talleres disponibles por disciplina. Tocá cualquier tarjeta para conocer los detalles y solicitar tu lugar.
+                </p>
+            </div>
+
+            <div data-cartelera-tools hidden>
+            <!-- Filtros interactivos por disciplina -->
+            <div class="filters-wrapper">
+                <div class="filters" data-filters></div>
+            </div>
+
+            <!-- Leyenda de Estados de Disponibilidad -->
+            <ul class="legend" aria-label="Estados de vacantes">
+                <li><span class="state state--disponible">Disponible</span></li>
+                <li><span class="state state--no-disponible">No disponible (Cupo lleno)</span></li>
+            </ul>
+            </div>
+
+            <!-- Contenedor dinámico de tarjetas -->
+            <div class="cards" data-lab-cards aria-busy="true">
+                <p class="cartelera-msg">Cargando propuestas de talleres…</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL NATIVO DE DETALLE DE TALLER (<dialog>) -->
+    <dialog class="lab-panel" data-lab-panel aria-labelledby="lab-panel-title">
+        <button class="lab-panel__close" data-lab-close aria-label="Cerrar">✕</button>
+        <div class="lab-panel__main">
+            <div class="card__media lab-panel__media">
+                <div class="card__status-wrap" data-lab-status></div>
+                <div class="lab-panel__art" data-lab-media></div>
+            </div>
+            <div class="card__discipline-badge" data-lab-badge></div>
+            <h2 class="lab-panel__title" id="lab-panel-title" data-lab-title></h2>
+            <p class="lab-panel__meta" data-lab-kicker></p>
+            <p class="lab-panel__intro" data-lab-intro></p>
+        </div>
+        <div class="lab-panel__side">
+            <div>
+                <span class="lab-panel__label">Elegí tu comisión</span>
+                <div class="card__coms" data-lab-sched></div>
+            </div>
+            <div class="lab-panel__req" data-lab-req>
+                <span class="lab-panel__req-icon" aria-hidden="true" data-lab-req-icon></span>
+                <div>
+                    <span class="lab-panel__label">Requisitos</span>
+                    <p data-lab-requisito></p>
+                </div>
+            </div>
+            <a class="btn card__btn is-disabled" aria-disabled="true" data-lab-signup>Elegí una comisión para inscribirte</a>
+        </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__logo">
+            <img class="logo-img logo-img--dark" src="assets/TUMO_BuenosAires_Chacarita_Logo_Dark.png" alt="TUMO Chacarita">
+            <img class="logo-img logo-img--light" src="assets/Chacarita_Logo_Light.png" alt="TUMO Chacarita">
+        </div>
+        <p>Centro de tecnologías creativas para adolescentes.</p>
+        <p class="footer__small">© 2026 TUMO Chacarita · Buenos Aires</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="config.js?v=20261130e"></script>
+    <script src="data_de_labs.js?v=20261130e"></script>
+    <script src="script.js?v=20261130e"></script>
+
+</body>
+</html>

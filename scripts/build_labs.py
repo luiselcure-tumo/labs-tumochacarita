@@ -13,7 +13,7 @@ SOURCE = ROOT / "data_de_labs.json"
 WEB_OUT = ROOT / "data_de_labs.js"
 CATALOG_OUT = ROOT / "appScriptCatalogo.js"
 
-VALID_DAYS = {"Lun 14", "Mar 15", "Mié 16", "Jue 17"}
+VALID_DAYS = {"Mié 9", "Jue 10", "Lun 14", "Mar 15", "Mié 16", "Jue 17"}
 VALID_WORKSHOPS = {"photography", "music", "game_development", "programming", "drawing", "3d_modeling"}
 REQUIRED_LAB_KEYS = {"id", "titulo", "disciplina", "descripcion", "encuentros", "horasTotales",
                      "minParticipantes", "maxParticipantes", "requisito", "comisiones"}
@@ -36,7 +36,7 @@ EXPECTED = {
     "hackea-al-chatbot": (18, 1, [], [([L], "9 a 11 h"), ([X], "9 a 11 h"), ([L], "14 a 16 h")]),
     "hackathon-ia": (18, 1, [], [([M], "11 a 13 h"), ([J], "11 a 13 h"), ([X], "14 a 16 h")]),
     "texturizado-de-objetos": (14, 1, [], [([L, J], "9 a 11 h"), ([M, X], "11 a 13 h"), ([L, X], "16 a 18 h"), ([M, J], "18 a 20 h")]),
-    "pelea-de-verano": (18, 1, ["game_development"], [([L, J], "9 a 11 h"), ([M, X], "9 a 11 h"),
+    "pelea-de-verano": (18, 1, ["game_development"], [([L, J], "9 a 11 h"), ([M, J], "11 a 13 h"),
                                                       ([L, X], "17 a 19 h"), ([M, J], "17 a 19 h")]),
     "crea-tu-propio-juego-de-mesa": (18, 4, [], [([L, X], "13 a 15 h")]),
     "arma-tu-cv-web": (18, 1, [], [([M], "9 a 13 h"), ([X], "15 a 19 h")]),

@@ -350,8 +350,8 @@ var CATALOGO = {
     "labId": "pelea-de-verano",
     "taller": "Pelea de verano",
     "disciplina": "Videojuegos",
-    "dias": "Mar 15 y Mié 16",
-    "horario": "9 a 11 h",
+    "dias": "Mar 15 y Jue 17",
+    "horario": "11 a 13 h",
     "cupo": 18,
     "requisitos": [
       "game_development"

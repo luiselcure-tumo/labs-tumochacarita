@@ -76,7 +76,7 @@ async function initForm() {
         selectedComision = resolveComision(selectedLab, params.get("comision"));
         if (!selectedComision) {
             // The comision is chosen in the lab detail on the cartelera.
-            location.replace(changeComisionUrl(selectedLab));
+            location.replace(labPageUrl(selectedLab));
             return;
         }
 
@@ -98,10 +98,6 @@ function resolveComision(lab, requestedId) {
     return lab.comisiones.length === 1 ? lab.comisiones[0] : null;
 }
 
-function changeComisionUrl(lab) {
-    return `index.html#lab=${encodeURIComponent(lab.id)}`;
-}
-
 function fillChosenDetails() {
     const lab = selectedLab;
     document.title = `${lab.titulo} · Solicitar vacante · TUMO Chacarita`;
@@ -117,7 +113,8 @@ function fillChosenDetails() {
         ? lab.requisitos
         : "No requiere conocimientos previos";
 
-    $$("[data-change-comision]").forEach(a => { a.href = changeComisionUrl(lab); });
+    $$("[data-change-comision]").forEach(a => { a.href = labPageUrl(lab, selectedComision); });
+    $$("[data-cartelera-link]").forEach(a => { a.href = `${weekOf(selectedComision).page}#actividades`; });
     updateFormAvailability();
     updateComisionDisplay();
 }
@@ -150,7 +147,9 @@ function updateFormAvailability() {
 }
 
 function updateComisionDisplay() {
-    const i = selectedLab.comisiones.indexOf(selectedComision);
+    // Numbered within its week, as on the week page
+    const week = weekOf(selectedComision);
+    const i = selectedLab.comisiones.filter(c => weekOf(c) === week).indexOf(selectedComision);
     $("[data-chosen-horario]").innerHTML = `
         <div class="card__com card__com--${i % 4}">
             <span class="card__com-num">${i + 1}</span>

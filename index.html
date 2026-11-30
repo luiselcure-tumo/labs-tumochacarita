@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=20261130b">
-    <script src="theme.js?v=20261130b"></script>
+    <link rel="stylesheet" href="style.css?v=20261130e">
+    <script src="theme.js?v=20261130e"></script>
 </head>
 <body>
 
@@ -24,7 +24,8 @@
         </a>
         <nav class="nav__links" aria-label="Secciones">
             <a href="#que-es">Qué es</a>
-            <a href="#actividades">Cartelera</a>
+            <a class="nav__week" href="semana-9-10.html">Semana 9 - 10</a>
+            <a class="nav__week" href="semana-14-17.html">Semana 14 - 17</a>
             <a href="#faq">Preguntas frecuentes</a>
         </nav>
         <div class="nav__actions">
@@ -32,7 +33,7 @@
             <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar a fondo verde Chacarita">
                 <span class="theme-toggle__dot"></span>
             </button>
-            <a href="#actividades" class="btn btn--green btn--sm">Inscribite</a>
+            <a href="#semanas" class="btn btn--green btn--sm">Inscribite</a>
         </div>
     </header>
 
@@ -49,9 +50,9 @@
                 <p class="hero__lead">
                     Propuestas creativas y recreativas para cerrar el año al estilo TUMO, explorando y creando nuevos proyectos.
                 </p>
-                <div class="hero__actions">
-                    <button type="button" class="btn btn--green btn--lg" aria-haspopup="dialog" data-open-week="semana-9-10">Semana 9 - 10 de diciembre</button>
-                    <button type="button" class="btn btn--green btn--lg" aria-haspopup="dialog" data-open-week="semana-14-17">Semana 14 - 17 de diciembre</button>
+                <div class="hero__actions" id="semanas">
+                    <a href="semana-9-10.html" class="btn btn--green btn--lg">Semana 9 - 10 de diciembre</a>
+                    <a href="semana-14-17.html" class="btn btn--green btn--lg">Semana 14 - 17 de diciembre</a>
                 </div>
             </div>
 
@@ -93,33 +94,6 @@
                         <li>Algunos Flash Labs piden tener completado el nivel I de un workshop</li>
                     </ul>
                 </div>
-            </div>
-        </section>
-
-        <!-- CARTELERA DE ACTIVIDADES -->
-        <section class="section" id="actividades">
-            <div class="cartelera-header">
-                <p class="kicker">Cartelera Diciembre 2026</p>
-                <h2>Elegí tu <span class="mark-stroke">propuesta</span></h2>
-                <p class="section__lead">
-                    Explorá los talleres disponibles por disciplina. Tocá cualquier tarjeta para conocer los detalles y solicitar tu lugar.
-                </p>
-            </div>
-
-            <!-- Filtros interactivos por disciplina -->
-            <div class="filters-wrapper">
-                <div class="filters" data-filters></div>
-            </div>
-
-            <!-- Leyenda de Estados de Disponibilidad -->
-            <ul class="legend" aria-label="Estados de vacantes">
-                <li><span class="state state--disponible">Disponible</span></li>
-                <li><span class="state state--no-disponible">No disponible (Cupo lleno)</span></li>
-            </ul>
-
-            <!-- Contenedor dinámico de tarjetas -->
-            <div class="cards" data-lab-cards aria-busy="true">
-                <p class="cartelera-msg">Cargando propuestas de talleres…</p>
             </div>
         </section>
 
@@ -196,53 +170,6 @@
 
     </main>
 
-    <!-- MODAL NATIVO DE DETALLE DE TALLER (<dialog>) -->
-    <dialog class="lab-panel" data-lab-panel aria-labelledby="lab-panel-title">
-        <button class="lab-panel__close" data-lab-close aria-label="Cerrar">✕</button>
-        <div class="lab-panel__main">
-            <div class="card__media lab-panel__media">
-                <div class="card__status-wrap" data-lab-status></div>
-                <div class="lab-panel__art" data-lab-media></div>
-            </div>
-            <div class="card__discipline-badge" data-lab-badge></div>
-            <h2 class="lab-panel__title" id="lab-panel-title" data-lab-title></h2>
-            <p class="lab-panel__meta" data-lab-kicker></p>
-            <p class="lab-panel__intro" data-lab-intro></p>
-        </div>
-        <div class="lab-panel__side">
-            <div>
-                <span class="lab-panel__label">Elegí tu comisión</span>
-                <div class="card__coms" data-lab-sched></div>
-            </div>
-            <div class="lab-panel__req" data-lab-req>
-                <span class="lab-panel__req-icon" aria-hidden="true" data-lab-req-icon></span>
-                <div>
-                    <span class="lab-panel__label">Requisitos</span>
-                    <p data-lab-requisito></p>
-                </div>
-            </div>
-            <a class="btn card__btn is-disabled" aria-disabled="true" data-lab-signup>Elegí una comisión para inscribirte</a>
-        </div>
-    </dialog>
-
-    <!-- DETALLE DE CADA SEMANA -->
-    <dialog class="week-panel" id="semana-9-10" aria-labelledby="semana-9-10-title">
-        <button type="button" class="week-panel__close" data-week-close aria-label="Cerrar">✕</button>
-        <p class="kicker">Semana 9 - 10 de diciembre</p>
-        <h2 class="week-panel__title" id="semana-9-10-title">TUMO Land + Flash Labs</h2>
-        <p>En tu horario habitual vas a poder disfrutar de <strong>TUMO Land</strong>: juegos, actividades y otras propuestas dirigidas por los coaches para seguir aprendiendo y jugando en el mundo TUMO.</p>
-        <p>Además, entre las 12 y las 16 h, vamos a tener <strong>Flash Labs</strong>, que fusionan 2 disciplinas.</p>
-        <p class="week-panel__soon">La oferta de Flash Labs estará disponible próximamente.</p>
-    </dialog>
-
-    <dialog class="week-panel" id="semana-14-17" aria-labelledby="semana-14-17-title">
-        <button type="button" class="week-panel__close" data-week-close aria-label="Cerrar">✕</button>
-        <p class="kicker">Semana 14 - 17 de diciembre</p>
-        <h2 class="week-panel__title" id="semana-14-17-title">¡FULL Flash Labs!</h2>
-        <p>Del 14 al 17 de diciembre TUMO se llena de Flash Labs a toda hora. Elegí el que más te guste e <a class="week-panel__link" href="#actividades" data-week-link>inscribite acá</a>.</p>
-        <p>Recordá que podés elegir cualquier horario y podés inscribirte en hasta 2 actividades.</p>
-    </dialog>
-
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer__logo">
@@ -254,9 +181,9 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="config.js?v=20261130b"></script>
-    <script src="data_de_labs.js?v=20261130b"></script>
-    <script src="script.js?v=20261130b"></script>
+    <script src="config.js?v=20261130e"></script>
+    <script src="data_de_labs.js?v=20261130e"></script>
+    <script src="script.js?v=20261130e"></script>
 
 </body>
 </html>

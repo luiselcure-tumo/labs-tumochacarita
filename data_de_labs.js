@@ -481,9 +481,9 @@ window.RAW_DATA_DE_LABS = [
         "id": "pelea-de-verano-ii-1",
         "dias": [
           "Mar 15",
-          "Mié 16"
+          "Jue 17"
         ],
-        "horario": "9 a 11 h"
+        "horario": "11 a 13 h"
       },
       {
         "id": "pelea-de-verano-i-2",
