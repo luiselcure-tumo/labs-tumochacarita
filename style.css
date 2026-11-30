@@ -232,13 +232,6 @@ h3 { font-size: 1.25rem; font-weight: 800; }
     height: auto;
     margin-bottom: 0.6rem;
 }
-.hero__name {
-    display: block;
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-    font-weight: 900;
-    color: var(--green-dark);
-    letter-spacing: -0.03em;
-}
 .hero__lead {
     font-size: clamp(1.1rem, 2vw, 1.3rem);
     color: var(--muted);
@@ -247,13 +240,14 @@ h3 { font-size: 1.25rem; font-weight: 800; }
     max-width: 48ch;
 }
 .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    max-width: 100%;
     gap: 1rem;
 }
 
 .hero__art {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
 }
 .hero__card-preview {
@@ -293,6 +287,7 @@ h3 { font-size: 1.25rem; font-weight: 800; }
 }
 .hero__preview-pills {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.6rem;
 }
@@ -689,7 +684,7 @@ a.card__com:focus-visible {
     opacity: 0.85;
 }
 
-/* Days as a fixed L M M J strip of the 4 event days */
+/* Days as a fixed Lun Mar Mié Jue strip of the 4 event days */
 .com-strip {
     display: flex;
     gap: 4px;
@@ -698,7 +693,7 @@ a.card__com:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 34px;
+    width: 38px;
     padding: 2px 0;
     border-radius: 8px;
     border: 2px dashed color-mix(in srgb, currentColor 30%, transparent);
@@ -1595,14 +1590,15 @@ html[data-theme="green"] dialog {
 
 /* Responsive */
 @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     .hero__text { align-items: center; text-align: center; }
     .split { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (max-width: 640px) {
     .nav__links { display: none; }
-    .hero__actions { justify-content: center; }
+    .hero__actions { width: 100%; }
+    .hero__actions .btn { padding-inline: 1em; }
     .cards { grid-template-columns: 1fr; }
 }
 
@@ -1818,7 +1814,7 @@ button.card__com[aria-checked="true"] .card__com-num::after {
 .lab-panel.fit-4 .card__com { min-height: 0; padding: 0.35rem 0.6rem 0.35rem 0.4rem; gap: 0.5rem; }
 .lab-panel.fit-4 .card__com-num { width: 28px; height: 28px; font-size: 0.85rem; }
 .lab-panel.fit-4 .card__com-text { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
-.lab-panel.fit-4 .com-day { width: 26px; }
+.lab-panel.fit-4 .com-day { width: 32px; }
 .lab-panel.fit-4 .com-strip { gap: 3px; }
 .lab-panel.fit-4 .com-time { font-size: 0.88rem; padding: 0.15em 0.55em; box-shadow: none; }
 .lab-panel.fit-4 .com-time .icon-clock { display: none; }
@@ -1829,3 +1825,38 @@ button.card__com[aria-checked="true"] .card__com-num::after {
 .lab-panel.fit-6 .lab-panel__main > .card__discipline-badge { display: none; }
 .lab-panel.fit-6 .card__coms { gap: 0.25rem; }
 .lab-panel.fit-6 .card__com { padding-block: 0.25rem; }
+
+/* ---------- Week detail dialogs (hero buttons) ---------- */
+.week-panel {
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 1.05rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+.week-panel > p { margin-bottom: 1rem; }
+.week-panel > p:last-child { margin-bottom: 0; }
+.week-panel > .kicker { margin: 0 3rem 0.4rem 0; }
+.week-panel__title { margin-bottom: 1rem; color: var(--green-dark); }
+.week-panel__link { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.week-panel__soon { padding: 0.8rem 1rem; border-radius: 16px; background: #e4f5e2; color: #294a26; font-weight: 700; }
+.week-panel__close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #e4f5e2;
+    color: #111111;
+    font: 900 1.1rem var(--font);
+    cursor: pointer;
+}
+html[data-theme="green"] .week-panel__title { color: #ffffff; }
+
+/* Hero on the green theme */
+.hero__logo--light { display: none; }
+html[data-theme="green"] .hero__logo--dark { display: none; }
+html[data-theme="green"] .hero__logo--light { display: block; }
+html[data-theme="green"] .hero__preview-title { color: #ffffff; }

@@ -540,6 +540,30 @@ function initPanel() {
     });
 }
 
+// Week buttons in the hero open their dialog
+function initWeekPanels() {
+    $$("[data-open-week]").forEach(btn => {
+        btn.addEventListener("click", () => document.getElementById(btn.dataset.openWeek).showModal());
+    });
+    $$(".week-panel").forEach(panel => {
+        $("[data-week-close]", panel).addEventListener("click", () => panel.close());
+        const link = $("[data-week-link]", panel);
+        if (link) link.addEventListener("click", (e) => {
+            e.preventDefault();
+            panel.close();
+            history.pushState(null, "", link.hash);
+            // close() gives focus back to the hero button, so scroll afterwards
+            $(link.hash).scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" });
+        });
+        panel.addEventListener("click", (e) => {
+            if (e.target !== panel) return;
+            const r = panel.getBoundingClientRect();
+            const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+            if (!inside) panel.close();
+        });
+    });
+}
+
 // Consulta de estado de inscripción en la sección FAQ
 async function fetchInscripciones(dni, correo) {
     if (!GOOGLE_SCRIPT_URL) {
@@ -622,6 +646,7 @@ function openPanelFromHash() {
 
 async function initCartelera() {
     initPanel();
+    initWeekPanels();
     initStatusChecker();
 
     const countsRequest = fetchRemoteCounts();

@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css?v=20261126c">
-    <script src="theme.js?v=20261126c"></script>
+    <link rel="stylesheet" href="style.css?v=20261130b">
+    <script src="theme.js?v=20261130b"></script>
 </head>
 <body>
 
@@ -41,17 +41,17 @@
         <!-- HERO -->
         <section class="hero">
             <div class="hero__text">
-                <p class="tag">14 al 17 de diciembre 2026 · Exclusivo para estudiantes de TUMO Chacarita</p>
+                <p class="tag">9 al 17 de diciembre 2026 · Exclusivo para estudiantes de TUMO Chacarita</p>
                 <h1 class="hero__title">
-                    <img class="hero__logo" src="assets/che_verano.png" alt="Che Diciembre · TUMO Chacarita">
-                    <span class="hero__name">Flash Labs</span>
+                    <img class="hero__logo hero__logo--dark" src="assets/che_verano_chacarita.png" width="900" height="512" alt="Che Verano Chacarita · Flash Labs Diciembre 2026">
+                    <img class="hero__logo hero__logo--light" src="assets/che_verano_chacarita_light.png" width="900" height="512" alt="Che Verano Chacarita · Flash Labs Diciembre 2026">
                 </h1>
                 <p class="hero__lead">
-                    Talleres cortos e intensivos para crear, probar y construir nuevos proyectos junto al equipo de TUMO Chacarita. ¡Elegí una propuesta e inscribite!
+                    Propuestas creativas y recreativas para cerrar el año al estilo TUMO, explorando y creando nuevos proyectos.
                 </p>
                 <div class="hero__actions">
-                    <a href="#actividades" class="btn btn--green btn--lg">Ver Flash Labs</a>
-                    <a href="#faq" class="btn btn--ghost btn--lg">Preguntas frecuentes</a>
+                    <button type="button" class="btn btn--green btn--lg" aria-haspopup="dialog" data-open-week="semana-9-10">Semana 9 - 10 de diciembre</button>
+                    <button type="button" class="btn btn--green btn--lg" aria-haspopup="dialog" data-open-week="semana-14-17">Semana 14 - 17 de diciembre</button>
                 </div>
             </div>
 
@@ -149,7 +149,7 @@
 
                 <details>
                     <summary>¿Cuándo y dónde se dictan los Flash Labs?</summary>
-                    <p>Los Flash Labs se desarrollarán del lunes 14 al jueves 17 de diciembre de 2026 en la sede de TUMO Chacarita, Buenos Aires. Cada taller tiene una o más comisiones con sus días y horarios.</p>
+                    <p>Hay dos semanas, en la sede de TUMO Chacarita, Buenos Aires. El miércoles 9 y el jueves 10 de diciembre de 2026 hay TUMO Land en tu horario habitual y Flash Labs entre las 12 y las 16 h. Del lunes 14 al jueves 17 de diciembre hay Flash Labs a toda hora. Cada taller tiene una o más comisiones con sus días y horarios.</p>
                 </details>
 
                 <details>
@@ -225,6 +225,24 @@
         </div>
     </dialog>
 
+    <!-- DETALLE DE CADA SEMANA -->
+    <dialog class="week-panel" id="semana-9-10" aria-labelledby="semana-9-10-title">
+        <button type="button" class="week-panel__close" data-week-close aria-label="Cerrar">✕</button>
+        <p class="kicker">Semana 9 - 10 de diciembre</p>
+        <h2 class="week-panel__title" id="semana-9-10-title">TUMO Land + Flash Labs</h2>
+        <p>En tu horario habitual vas a poder disfrutar de <strong>TUMO Land</strong>: juegos, actividades y otras propuestas dirigidas por los coaches para seguir aprendiendo y jugando en el mundo TUMO.</p>
+        <p>Además, entre las 12 y las 16 h, vamos a tener <strong>Flash Labs</strong>, que fusionan 2 disciplinas.</p>
+        <p class="week-panel__soon">La oferta de Flash Labs estará disponible próximamente.</p>
+    </dialog>
+
+    <dialog class="week-panel" id="semana-14-17" aria-labelledby="semana-14-17-title">
+        <button type="button" class="week-panel__close" data-week-close aria-label="Cerrar">✕</button>
+        <p class="kicker">Semana 14 - 17 de diciembre</p>
+        <h2 class="week-panel__title" id="semana-14-17-title">¡FULL Flash Labs!</h2>
+        <p>Del 14 al 17 de diciembre TUMO se llena de Flash Labs a toda hora. Elegí el que más te guste e <a class="week-panel__link" href="#actividades" data-week-link>inscribite acá</a>.</p>
+        <p>Recordá que podés elegir cualquier horario y podés inscribirte en hasta 2 actividades.</p>
+    </dialog>
+
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer__logo">
@@ -236,9 +254,9 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="config.js?v=20261126c"></script>
-    <script src="data_de_labs.js?v=20261126c"></script>
-    <script src="script.js?v=20261126c"></script>
+    <script src="config.js?v=20261130b"></script>
+    <script src="data_de_labs.js?v=20261130b"></script>
+    <script src="script.js?v=20261130b"></script>
 
 </body>
 </html>

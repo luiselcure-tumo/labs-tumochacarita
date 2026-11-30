@@ -12,7 +12,7 @@ const EVENT = {
     center: "TUMO Chacarita",
     city: "Buenos Aires",
     dates: "Diciembre de 2026",
-    period: "Del 14 al 17 de diciembre de 2026",
+    period: "Del 9 al 17 de diciembre de 2026",
     place: "TUMO Chacarita",
     price: "Gratuito",
     contact: "familias.chacarita@tumo.ar",
@@ -29,7 +29,7 @@ const EVENT = {
     ],
     faq: [
         ["¿Cuándo y dónde se dictan los Flash Labs?", 
-         "Los Flash Labs se desarrollarán del lunes 14 al jueves 17 de diciembre de 2026 en la sede de TUMO Chacarita, Buenos Aires."],
+         "Hay dos semanas, en la sede de TUMO Chacarita, Buenos Aires. El miércoles 9 y el jueves 10 de diciembre de 2026 hay TUMO Land en tu horario habitual y Flash Labs entre las 12 y las 16 h. Del lunes 14 al jueves 17 de diciembre hay Flash Labs a toda hora."],
         ["¿Quiénes pueden participar?", 
          "Cualquier estudiante activo de TUMO Chacarita. Algunos Flash Labs tienen requisitos: los explicamos más abajo."],
         ["¿Me puedo anotar en más de un Flash Lab?", 
@@ -213,12 +213,12 @@ function isAlreadyInscripto(dni, labId) {
 
 const EVENT_DAYS = ["Lun 14", "Mar 15", "Mié 16", "Jue 17"];
 
-// L M M J strip of the event days with the comision's days highlighted
+// Lun Mar Mié Jue strip of the event days with the comision's days highlighted
 function comisionDaysHtml(comision) {
     const cells = EVENT_DAYS.map(d => {
         const [dow, num] = d.split(" ");
         const on = comision.dias.includes(d);
-        return `<span class="com-day${on ? " is-on" : ""}"><small>${escapeHtml(dow[0])}</small><b>${escapeHtml(num)}</b></span>`;
+        return `<span class="com-day${on ? " is-on" : ""}"><small>${escapeHtml(dow)}</small><b>${escapeHtml(num)}</b></span>`;
     }).join("");
     return `<span class="com-strip" aria-hidden="true">${cells}</span>`;
 }
