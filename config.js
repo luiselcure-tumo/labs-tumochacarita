@@ -217,6 +217,15 @@ const WEEKS = [
     { id: "14-17", page: "semana-14-17.html", days: ["Lun 14", "Mar 15", "Mié 16", "Jue 17"] }
 ];
 
+// Workshops announced by discipline only, shown while their week has none loaded in data_de_labs.json.
+// They are not in the catalog, so nobody can enroll in them.
+const PROXIMOS = [
+    { dia: "Mié 9", disciplinas: ["Dibujo", "Fotografía"], slug: "dibujo-fotografia" },
+    { dia: "Mié 9", disciplinas: ["GenAI", "Programación"], slug: "genai-programacion" },
+    { dia: "Jue 10", disciplinas: ["Cine", "Música"], slug: "musica-cine" },
+    { dia: "Jue 10", disciplinas: ["Modelado 3D", "Videojuegos"], slug: "3d-videojuegos" }
+];
+
 function weekOf(comision) {
     return WEEKS.find(w => comision.dias.some(d => w.days.includes(d))) || WEEKS[WEEKS.length - 1];
 }
@@ -226,12 +235,11 @@ function labPageUrl(lab, comision = lab.comisiones[0]) {
     return `${weekOf(comision).page}#lab=${encodeURIComponent(lab.id)}`;
 }
 
-// Strip with the days of the comision's week, the comision's days highlighted
+// Strip with the comision's days
 function comisionDaysHtml(comision) {
-    const cells = weekOf(comision).days.map(d => {
+    const cells = comision.dias.map(d => {
         const [dow, num] = d.split(" ");
-        const on = comision.dias.includes(d);
-        return `<span class="com-day${on ? " is-on" : ""}"><small>${escapeHtml(dow)}</small><b>${escapeHtml(num)}</b></span>`;
+        return `<span class="com-day"><small>${escapeHtml(dow)}</small><b>${escapeHtml(num)}</b></span>`;
     }).join("");
     return `<span class="com-strip" aria-hidden="true">${cells}</span>`;
 }
@@ -241,6 +249,12 @@ function comisionTimeHtml(comision, note = "") {
     const horario = escapeHtml(comision.horario.replace(/ h$/, " h"));
     const noteHtml = note ? `<small>${escapeHtml(note)}</small>` : "";
     return `<span class="com-meta"><span class="com-time">${CLOCK_ICON}<b>${horario}</b></span>${noteHtml}</span>`;
+}
+
+// Amount of encuentros of the given comisiones: "2 encuentros", or "1 o 2 encuentros" if they differ
+function encuentrosTexto(comisiones) {
+    const counts = [...new Set(comisiones.map(c => c.dias.length))].sort();
+    return `${counts.join(" o ")} ${counts[counts.length - 1] === 1 ? "encuentro" : "encuentros"}`;
 }
 
 function formatHoras(horas) {
@@ -265,7 +279,6 @@ function processRawLabs(rawList) {
             cupo: Number(c.cupo || item.maxParticipantes),
             label: `${c.dias.join(" y ")} · ${c.horario.replace(/ h$/, " h")}`
         }));
-        const encuentrosTexto = item.encuentros === 1 ? "1 encuentro" : `${item.encuentros} encuentros`;
 
         return {
             id: item.id,
@@ -274,8 +287,7 @@ function processRawLabs(rawList) {
             disciplina: item.disciplina,
             disciplinaMeta: discMeta,
             descripcion: item.descripcion || "Propuesta práctica intensiva junto al equipo de TUMO Chacarita.",
-            encuentros: item.encuentros,
-            horas: `${encuentrosTexto} · ${formatHoras(item.horasTotales)}`,
+            horasTotales: formatHoras(item.horasTotales),
             minParticipantes: item.minParticipantes,
             maxParticipantes: item.maxParticipantes,
             requisitos: item.requisito.texto,

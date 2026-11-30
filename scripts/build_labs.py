@@ -28,7 +28,7 @@ EXPECTED = {
     "lightpainting": (14, 5, ["photography"], [([J], "13 a 16 h"), ([X], "16 a 19 h")]),
     "sintesis-y-diseno-sonoro": (18, 1, ["music"], [([M, X, J], "17 a 19:30 h")]),
     "samples": (18, 1, ["music"], [([L], "13 a 16 h"), ([X], "13 a 16 h")]),
-    "del-meme-al-hit": (18, 1, ["music"], [([L, J], "9 a 11 h"), ([L, J], "11 a 13 h"), ([M, X], "9 a 11 h")]),
+    "del-meme-al-hit": (18, 1, ["music"], [([L, J], "9 a 11 h"), ([L, J], "11 a 13 h"), ([M], "9 a 13 h"), ([X], "9 a 13 h")]),
     "edicion-de-trailers": (14, 1, [], [([L, J], "9 a 11 h"), ([M, J], "16 a 18 h")]),
     "desarrollo-de-proyectos": (14, 1, [], [([M, X], "10 a 12 h"), ([L, X], "14 a 16 h"), ([L, X], "17 a 19 h")]),
     "creacion-de-mundos-im-posibles": (18, 1, [], [([L, X], "16 a 18 h"), ([M, J], "18 a 20 h")]),
@@ -98,8 +98,10 @@ def validate(labs):
             bad_days = set(com["dias"]) - VALID_DAYS
             if bad_days:
                 errors.append(f"{com['id']}: invalid days {sorted(bad_days)}")
-            if len(com["dias"]) != lab["encuentros"]:
-                errors.append(f"{com['id']}: {len(com['dias'])} days but lab has {lab['encuentros']} encuentros")
+            # A comision may override the lab's amount (same hours in fewer, longer days)
+            encuentros = com.get("encuentros", lab["encuentros"])
+            if len(com["dias"]) != encuentros:
+                errors.append(f"{com['id']}: {len(com['dias'])} days but expected {encuentros} encuentros")
             if not com.get("horario"):
                 errors.append(f"{com['id']}: missing horario")
     return errors

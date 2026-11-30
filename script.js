@@ -427,7 +427,7 @@ function fillPanel(lab) {
     $("[data-lab-media]").innerHTML = getLabAnimation(lab);
     $("[data-lab-badge]").innerHTML = disciplineBadgeHtml(lab);
     $("[data-lab-title]").textContent = lab.titulo;
-    $("[data-lab-kicker]").textContent = lab.horas;
+    $("[data-lab-kicker]").textContent = `${encuentrosTexto(lab.comisiones)} · ${lab.horasTotales}`;
     $("[data-lab-intro]").textContent = lab.descripcion;
     const available = lab.comisiones.filter(c => countsPending || isComisionAvailable(c, remoteCounts));
     if (!available.some(c => c.id === panelComisionId)) panelComisionId = null;
@@ -635,6 +635,30 @@ function labsOfWeek(labs, weekId) {
         .filter(l => l.comisiones.length);
 }
 
+// Cards without name or enrollment for a week whose workshops are not loaded yet.
+function renderProximos(weekId) {
+    const wrap = $("[data-lab-cards]");
+    const proximos = PROXIMOS.filter(p => weekOf({ dias: [p.dia] }).id === weekId);
+    wrap.removeAttribute("aria-busy");
+    wrap.innerHTML = proximos.map(p => {
+        const metas = p.disciplinas.map(d => DISCIPLINAS[d]);
+        const label = metas.map(m => m.label).join(" + ");
+        const dia = p.dia.replace("Mié", "Miércoles").replace("Jue", "Jueves");
+        const icons = metas.map(m => `<img src="${escapeHtml(m.icon)}" alt="">`).join("<b>+</b>");
+        return `
+            <article class="card card--${escapeHtml(p.slug)} card--proximo" aria-label="${escapeHtml(`${label}, ${dia} de diciembre`)}">
+                <div class="card__media">
+                    <div class="card__status-wrap"><span class="card__status-pill state--pending">Próximamente</span></div>
+                    <div class="card__icons" aria-hidden="true">${icons}</div>
+                </div>
+                <div class="card__discipline-badge">${escapeHtml(label)}</div>
+                <div class="card__coms">
+                    <div class="card__com">${comisionDaysHtml({ dias: [p.dia] })}<span class="card__dia">${escapeHtml(dia)}</span></div>
+                </div>
+            </article>`;
+    }).join("") || '<p class="cartelera-msg">La oferta de Flash Labs estará disponible próximamente.</p>';
+}
+
 async function initCartelera() {
     const weekId = document.body.dataset.week;
     initPanel();
@@ -664,9 +688,7 @@ async function initCartelera() {
 
         allLabs = labsOfWeek(allLabs, weekId);
         if (!allLabs.length) {
-            const wrap = $("[data-lab-cards]");
-            wrap.removeAttribute("aria-busy");
-            wrap.innerHTML = '<p class="cartelera-msg">La oferta de Flash Labs estará disponible próximamente.</p>';
+            renderProximos(weekId);
             return;
         }
         $$("[data-cartelera-tools]").forEach(el => { el.hidden = false; });

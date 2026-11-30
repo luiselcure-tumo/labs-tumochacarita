@@ -106,7 +106,7 @@ function fillChosenDetails() {
     const meta = lab.disciplinaMeta;
     const icon = meta.icon ? `<img src="${escapeHtml(meta.icon)}" alt="" aria-hidden="true">` : "";
     $("[data-chosen-badge]").innerHTML = `${icon}<span>${escapeHtml(meta.label || lab.disciplina)}</span>`;
-    $("[data-chosen-duracion]").textContent = lab.horas;
+    $("[data-chosen-duracion]").textContent = `${encuentrosTexto([selectedComision])} · ${lab.horasTotales}`;
     $("[data-chosen-req]").classList.toggle("is-required", lab.tieneRequisito);
     $("[data-chosen-req-icon]").textContent = lab.tieneRequisito ? "!" : "✓";
     $("[data-chosen-requisito]").textContent = lab.tieneRequisito

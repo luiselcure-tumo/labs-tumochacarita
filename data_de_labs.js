@@ -190,10 +190,18 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "del-meme-al-hit-3",
         "dias": [
-          "Mar 15",
+          "Mar 15"
+        ],
+        "horario": "9 a 13 h",
+        "encuentros": 1
+      },
+      {
+        "id": "del-meme-al-hit-4",
+        "dias": [
           "Mié 16"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 13 h",
+        "encuentros": 1
       }
     ]
   },

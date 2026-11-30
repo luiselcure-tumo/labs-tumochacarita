@@ -476,6 +476,7 @@ h3 { font-size: 1.25rem; font-weight: 800; }
 .card--dibujo           { --card-bg: #9D316D; --card-border: #6c1c49; --card-text: #ffffff; }
 .card--genai-programacion { --card-bg: #7F5ECC; --card-border: #52349e; --card-text: #ffffff; }
 .card--3d-videojuegos   { --card-bg: #778D1B; --card-border: #4c5d0a; --card-text: #ffffff; }
+.card--dibujo-fotografia { --card-bg: #54669B; --card-border: #34426b; --card-text: #ffffff; }
 .card--musica-cine      { --card-bg: #A32D4E; --card-border: #6e1930; --card-text: #ffffff; }
 
 .card {
@@ -698,9 +699,10 @@ a.card__com:focus-visible {
     width: 38px;
     padding: 2px 0;
     border-radius: 8px;
-    border: 2px dashed color-mix(in srgb, currentColor 30%, transparent);
+    border: 2px solid var(--com-num);
+    background: var(--com-num);
+    color: var(--com-num-ink, #ffffff);
     line-height: 1.05;
-    opacity: 0.55;
 }
 .com-day small {
     font: 900 0.7rem var(--font);
@@ -708,18 +710,19 @@ a.card__com:focus-visible {
 .com-day b {
     font: 900 0.85rem var(--font);
 }
-.com-day.is-on {
-    opacity: 1;
-    border: 2px solid var(--com-num);
-    background: var(--com-num);
-    color: var(--com-num-ink, #ffffff);
-}
 .card__com.is-full {
     filter: grayscale(1);
     opacity: 0.6;
     cursor: not-allowed;
     box-shadow: none;
 }
+
+/* Announced workshop without name yet: nothing to open */
+.card--proximo:hover { transform: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12); }
+.card--proximo .card__coms { margin: auto 0 0; }
+.card__icons { display: flex; align-items: center; gap: 0.9rem; font-size: 2rem; }
+.card__icons img { width: 72px; height: 72px; object-fit: contain; }
+.card__dia { font-weight: 900; }
 
 /* Botón inferior blanco sólido estilo píldora TUMO */
 .card__btn {

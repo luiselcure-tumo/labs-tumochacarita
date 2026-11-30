@@ -136,8 +136,20 @@ var CATALOGO = {
     "labId": "del-meme-al-hit",
     "taller": "Del meme al hit",
     "disciplina": "Música",
-    "dias": "Mar 15 y Mié 16",
-    "horario": "9 a 11 h",
+    "dias": "Mar 15",
+    "horario": "9 a 13 h",
+    "cupo": 18,
+    "requisitos": [
+      "music"
+    ],
+    "requisitoTexto": "Música I completado"
+  },
+  "del-meme-al-hit-4": {
+    "labId": "del-meme-al-hit",
+    "taller": "Del meme al hit",
+    "disciplina": "Música",
+    "dias": "Mié 16",
+    "horario": "9 a 13 h",
     "cupo": 18,
     "requisitos": [
       "music"
