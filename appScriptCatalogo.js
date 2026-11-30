@@ -497,7 +497,7 @@ var CATALOGO = {
     "taller": "Autorretrato: collage de tus recuerdos",
     "disciplina": "Dibujo + Fotografía",
     "dias": "Lun 14",
-    "horario": "13 a 16 h",
+    "horario": "16 a 19 h",
     "cupo": 18,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
@@ -507,7 +507,7 @@ var CATALOGO = {
     "taller": "Autorretrato: collage de tus recuerdos",
     "disciplina": "Dibujo + Fotografía",
     "dias": "Mié 16",
-    "horario": "13 a 16 h",
+    "horario": "16 a 19 h",
     "cupo": 18,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"

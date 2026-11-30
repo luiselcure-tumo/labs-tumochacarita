@@ -752,14 +752,14 @@ window.RAW_DATA_DE_LABS = [
         "dias": [
           "Lun 14"
         ],
-        "horario": "13 a 16 h"
+        "horario": "16 a 19 h"
       },
       {
         "id": "autorretrato-collage-2",
         "dias": [
           "Mié 16"
         ],
-        "horario": "13 a 16 h"
+        "horario": "16 a 19 h"
       }
     ]
   }

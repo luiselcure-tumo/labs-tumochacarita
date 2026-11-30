@@ -691,14 +691,18 @@ a.card__com:focus-visible {
 .com-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 3px;
 }
 .com-day {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 38px;
-    padding: 2px 6px;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    /* Same size for every day: fits "Miércoles" */
+    width: 66px;
+    height: 38px;
     border-radius: 8px;
     border: 2px solid var(--com-num);
     background: var(--com-num);
@@ -1827,8 +1831,6 @@ button.card__com[aria-checked="true"] .card__com-num::after {
 .lab-panel.fit-4 .card__com { min-height: 0; padding: 0.35rem 0.6rem 0.35rem 0.4rem; gap: 0.5rem; }
 .lab-panel.fit-4 .card__com-num { width: 28px; height: 28px; font-size: 0.85rem; }
 .lab-panel.fit-4 .card__com-text { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
-.lab-panel.fit-4 .com-day { padding-inline: 4px; }
-.lab-panel.fit-4 .com-strip { gap: 3px; }
 .lab-panel.fit-4 .com-time { font-size: 0.88rem; padding: 0.15em 0.55em; box-shadow: none; }
 .lab-panel.fit-4 .com-time .icon-clock { display: none; }
 .lab-panel.fit-4 .lab-panel__side > div > .lab-panel__label { display: none; }

@@ -47,7 +47,7 @@ EXPECTED = {
     "taller-de-lettering": (18, 1, [], [([M, X], "9 a 12 h")]),
     "movimiento-infinito": (18, 1, ["drawing"], [([M, J], "16 a 19 h")]),
     "museo-interactivo": (14, 1, ["3d_modeling"], [([M, J], "14 a 16 h")]),
-    "autorretrato-collage": (18, 1, [], [([L], "13 a 16 h"), ([X], "13 a 16 h")]),
+    "autorretrato-collage": (18, 1, [], [([L], "16 a 19 h"), ([X], "16 a 19 h")]),
 }
 
 
