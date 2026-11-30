@@ -690,14 +690,15 @@ a.card__com:focus-visible {
 /* Days as a fixed Lun Mar Mié Jue strip of the 4 event days */
 .com-strip {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
 }
 .com-day {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 38px;
-    padding: 2px 0;
+    min-width: 38px;
+    padding: 2px 6px;
     border-radius: 8px;
     border: 2px solid var(--com-num);
     background: var(--com-num);
@@ -722,7 +723,6 @@ a.card__com:focus-visible {
 .card--proximo .card__coms { margin: auto 0 0; }
 .card__icons { display: flex; align-items: center; gap: 0.9rem; font-size: 2rem; }
 .card__icons img { width: 72px; height: 72px; object-fit: contain; }
-.card__dia { font-weight: 900; }
 
 /* Botón inferior blanco sólido estilo píldora TUMO */
 .card__btn {
@@ -1697,6 +1697,7 @@ dialog.lab-panel[data-lab-panel].is-overflowing { overflow-y: auto; }
     font-weight: 800;
     opacity: 0.85;
 }
+.lab-panel__intro[hidden] { display: none !important; }
 .lab-panel__intro {
     margin: 0;
     font-size: 1.02rem;
@@ -1826,7 +1827,7 @@ button.card__com[aria-checked="true"] .card__com-num::after {
 .lab-panel.fit-4 .card__com { min-height: 0; padding: 0.35rem 0.6rem 0.35rem 0.4rem; gap: 0.5rem; }
 .lab-panel.fit-4 .card__com-num { width: 28px; height: 28px; font-size: 0.85rem; }
 .lab-panel.fit-4 .card__com-text { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.5rem; }
-.lab-panel.fit-4 .com-day { width: 32px; }
+.lab-panel.fit-4 .com-day { padding-inline: 4px; }
 .lab-panel.fit-4 .com-strip { gap: 3px; }
 .lab-panel.fit-4 .com-time { font-size: 0.88rem; padding: 0.15em 0.55em; box-shadow: none; }
 .lab-panel.fit-4 .com-time .icon-clock { display: none; }

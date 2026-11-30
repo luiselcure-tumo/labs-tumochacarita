@@ -16,19 +16,7 @@ var CATALOGO = {
     "labId": "tu-celular-tu-camara-profesional",
     "taller": "Tu celular, tu cámara profesional",
     "disciplina": "Fotografía",
-    "dias": "Mar 15",
-    "horario": "13 a 16 h",
-    "cupo": 14,
-    "requisitos": [
-      "photography"
-    ],
-    "requisitoTexto": "Foto I completado"
-  },
-  "macrofotografia-1": {
-    "labId": "macrofotografia",
-    "taller": "Macrofotografía",
-    "disciplina": "Fotografía",
-    "dias": "Mié 16",
+    "dias": "Jue 17",
     "horario": "9 a 12 h",
     "cupo": 14,
     "requisitos": [
@@ -36,12 +24,24 @@ var CATALOGO = {
     ],
     "requisitoTexto": "Foto I completado"
   },
-  "macrofotografia-2": {
-    "labId": "macrofotografia",
-    "taller": "Macrofotografía",
+  "tu-celular-tu-camara-profesional-3": {
+    "labId": "tu-celular-tu-camara-profesional",
+    "taller": "Tu celular, tu cámara profesional",
     "disciplina": "Fotografía",
-    "dias": "Lun 14",
+    "dias": "Jue 17",
     "horario": "16 a 19 h",
+    "cupo": 14,
+    "requisitos": [
+      "photography"
+    ],
+    "requisitoTexto": "Foto I completado"
+  },
+  "fotomontaje-con-photoshop-1": {
+    "labId": "fotomontaje-con-photoshop",
+    "taller": "Fotomontaje con Photoshop",
+    "disciplina": "Fotografía",
+    "dias": "Mié 16",
+    "horario": "9 a 12 h",
     "cupo": 14,
     "requisitos": [
       "photography"
@@ -52,20 +52,8 @@ var CATALOGO = {
     "labId": "lightpainting",
     "taller": "Lightpainting: pintar con luz",
     "disciplina": "Fotografía",
-    "dias": "Jue 17",
+    "dias": "Mar 15",
     "horario": "13 a 16 h",
-    "cupo": 14,
-    "requisitos": [
-      "photography"
-    ],
-    "requisitoTexto": "Foto I completado"
-  },
-  "lightpainting-2": {
-    "labId": "lightpainting",
-    "taller": "Lightpainting: pintar con luz",
-    "disciplina": "Fotografía",
-    "dias": "Mié 16",
-    "horario": "16 a 19 h",
     "cupo": 14,
     "requisitos": [
       "photography"
@@ -178,7 +166,7 @@ var CATALOGO = {
   },
   "desarrollo-de-proyectos-1": {
     "labId": "desarrollo-de-proyectos",
-    "taller": "Desarrollo de proyectos",
+    "taller": "De la idea a la pantalla",
     "disciplina": "Cine",
     "dias": "Mar 15 y Mié 16",
     "horario": "10 a 12 h",
@@ -186,23 +174,33 @@ var CATALOGO = {
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
-  "desarrollo-de-proyectos-2": {
-    "labId": "desarrollo-de-proyectos",
-    "taller": "Desarrollo de proyectos",
-    "disciplina": "Cine",
-    "dias": "Lun 14 y Mié 16",
-    "horario": "14 a 16 h",
-    "cupo": 14,
-    "requisitos": [],
-    "requisitoTexto": "Sin requisitos previos"
-  },
   "desarrollo-de-proyectos-3": {
     "labId": "desarrollo-de-proyectos",
-    "taller": "Desarrollo de proyectos",
+    "taller": "De la idea a la pantalla",
     "disciplina": "Cine",
     "dias": "Lun 14 y Mié 16",
     "horario": "17 a 19 h",
     "cupo": 14,
+    "requisitos": [],
+    "requisitoTexto": "Sin requisitos previos"
+  },
+  "cine-un-buen-dia-1": {
+    "labId": "cine-un-buen-dia",
+    "taller": "2x1 miércoles de cine: Un Buen Día",
+    "disciplina": "Cine",
+    "dias": "Mié 16",
+    "horario": "13 a 15 h",
+    "cupo": 40,
+    "requisitos": [],
+    "requisitoTexto": "Sin requisitos previos"
+  },
+  "cine-despues-de-un-buen-dia-1": {
+    "labId": "cine-despues-de-un-buen-dia",
+    "taller": "2x1 miércoles de cine: Después de Un Buen Día",
+    "disciplina": "Cine",
+    "dias": "Mié 16",
+    "horario": "15 a 17 h",
+    "cupo": 40,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
@@ -221,7 +219,7 @@ var CATALOGO = {
     "taller": "Creación de mundos (im)posibles",
     "disciplina": "GenAI",
     "dias": "Mar 15 y Jue 17",
-    "horario": "18 a 20 h",
+    "horario": "17 a 19 h",
     "cupo": 18,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
@@ -341,7 +339,7 @@ var CATALOGO = {
     "taller": "Texturizado de objetos",
     "disciplina": "Modelado 3D",
     "dias": "Mar 15 y Jue 17",
-    "horario": "18 a 20 h",
+    "horario": "17 a 19 h",
     "cupo": 14,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
@@ -398,7 +396,7 @@ var CATALOGO = {
     "labId": "crea-tu-propio-juego-de-mesa",
     "taller": "Crea tu propio juego de mesa",
     "disciplina": "Videojuegos",
-    "dias": "Lun 14 y Mié 16",
+    "dias": "Lun 14 y Jue 17",
     "horario": "13 a 15 h",
     "cupo": 18,
     "requisitos": [],
@@ -452,7 +450,7 @@ var CATALOGO = {
     "labId": "ilustradores-de-portadas",
     "taller": "Ilustradores de portadas: taller de ilustración editorial para libros",
     "disciplina": "Dibujo",
-    "dias": "Lun 14 y Jue 17",
+    "dias": "Lun 14",
     "horario": "9 a 12 h",
     "cupo": 18,
     "requisitos": [
@@ -470,21 +468,9 @@ var CATALOGO = {
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
-  "laboratorio-de-historieta-1": {
-    "labId": "laboratorio-de-historieta",
-    "taller": "Taller de historieta: ¡Tu personaje tiene una historia para contar!",
-    "disciplina": "Dibujo",
-    "dias": "Lun 14 y Mié 16",
-    "horario": "13 a 16 h",
-    "cupo": 18,
-    "requisitos": [
-      "drawing"
-    ],
-    "requisitoTexto": "Dibujo I completado"
-  },
   "movimiento-infinito-1": {
     "labId": "movimiento-infinito",
-    "taller": "Acercamiento a la animación: taller de loop animado",
+    "taller": "Movimiento infinito: taller de loop animado",
     "disciplina": "Dibujo",
     "dias": "Mar 15 y Jue 17",
     "horario": "16 a 19 h",
@@ -505,5 +491,25 @@ var CATALOGO = {
       "3d_modeling"
     ],
     "requisitoTexto": "Modelado 3D I completado"
+  },
+  "autorretrato-collage-1": {
+    "labId": "autorretrato-collage",
+    "taller": "Autorretrato: collage de tus recuerdos",
+    "disciplina": "Dibujo + Fotografía",
+    "dias": "Lun 14",
+    "horario": "13 a 16 h",
+    "cupo": 18,
+    "requisitos": [],
+    "requisitoTexto": "Sin requisitos previos"
+  },
+  "autorretrato-collage-2": {
+    "labId": "autorretrato-collage",
+    "taller": "Autorretrato: collage de tus recuerdos",
+    "disciplina": "Dibujo + Fotografía",
+    "dias": "Mié 16",
+    "horario": "13 a 16 h",
+    "cupo": 18,
+    "requisitos": [],
+    "requisitoTexto": "Sin requisitos previos"
   }
 };

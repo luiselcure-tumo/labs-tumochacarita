@@ -26,20 +26,27 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "tu-celular-tu-camara-profesional-2",
         "dias": [
-          "Mar 15"
+          "Jue 17"
         ],
-        "horario": "13 a 16 h"
+        "horario": "9 a 12 h"
+      },
+      {
+        "id": "tu-celular-tu-camara-profesional-3",
+        "dias": [
+          "Jue 17"
+        ],
+        "horario": "16 a 19 h"
       }
     ]
   },
   {
-    "id": "macrofotografia",
-    "titulo": "Macrofotografía",
+    "id": "fotomontaje-con-photoshop",
+    "titulo": "Fotomontaje con Photoshop",
     "disciplina": "Fotografía",
-    "descripcion": "Genero fotografico que permite explotar los pequeños detalles que pasan desapercibidos en la diaria. (Fotografia de detalles)",
+    "descripcion": "Vamos a descubrir nuevas posibilidades creativas de Photoshop, aprendiendo a trabajar con capas, selecciones y máscaras para combinar diferentes fotografías. A través de herramientas de edición y fotomontaje, exploraremos cómo transformar imágenes y crear composiciones propias, imaginando y construyendo escenas que no existen en la realidad.",
     "encuentros": 1,
     "horasTotales": 3,
-    "minParticipantes": 8,
+    "minParticipantes": 1,
     "maxParticipantes": 14,
     "requisito": {
       "texto": "Foto I completado",
@@ -49,18 +56,11 @@ window.RAW_DATA_DE_LABS = [
     },
     "comisiones": [
       {
-        "id": "macrofotografia-1",
+        "id": "fotomontaje-con-photoshop-1",
         "dias": [
           "Mié 16"
         ],
         "horario": "9 a 12 h"
-      },
-      {
-        "id": "macrofotografia-2",
-        "dias": [
-          "Lun 14"
-        ],
-        "horario": "16 a 19 h"
       }
     ]
   },
@@ -83,16 +83,9 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "lightpainting-1",
         "dias": [
-          "Jue 17"
+          "Mar 15"
         ],
         "horario": "13 a 16 h"
-      },
-      {
-        "id": "lightpainting-2",
-        "dias": [
-          "Mié 16"
-        ],
-        "horario": "16 a 19 h"
       }
     ]
   },
@@ -239,7 +232,7 @@ window.RAW_DATA_DE_LABS = [
   },
   {
     "id": "desarrollo-de-proyectos",
-    "titulo": "Desarrollo de proyectos",
+    "titulo": "De la idea a la pantalla",
     "disciplina": "Cine",
     "descripcion": "Un encuentro de escritura creativa para agitar las ideas y pensar historias. Teoría de guión y ejercicios para casa. Segundo encuentro de diseño de dossier o biblia audiovisual de su proyecto",
     "encuentros": 2,
@@ -260,20 +253,58 @@ window.RAW_DATA_DE_LABS = [
         "horario": "10 a 12 h"
       },
       {
-        "id": "desarrollo-de-proyectos-2",
-        "dias": [
-          "Lun 14",
-          "Mié 16"
-        ],
-        "horario": "14 a 16 h"
-      },
-      {
         "id": "desarrollo-de-proyectos-3",
         "dias": [
           "Lun 14",
           "Mié 16"
         ],
         "horario": "17 a 19 h"
+      }
+    ]
+  },
+  {
+    "id": "cine-un-buen-dia",
+    "titulo": "2x1 miércoles de cine: Un Buen Día",
+    "disciplina": "Cine",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 2,
+    "minParticipantes": 1,
+    "maxParticipantes": 40,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "cine-un-buen-dia-1",
+        "dias": [
+          "Mié 16"
+        ],
+        "horario": "13 a 15 h"
+      }
+    ]
+  },
+  {
+    "id": "cine-despues-de-un-buen-dia",
+    "titulo": "2x1 miércoles de cine: Después de Un Buen Día",
+    "disciplina": "Cine",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 2,
+    "minParticipantes": 1,
+    "maxParticipantes": 40,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "cine-despues-de-un-buen-dia-1",
+        "dias": [
+          "Mié 16"
+        ],
+        "horario": "15 a 17 h"
       }
     ]
   },
@@ -305,7 +336,7 @@ window.RAW_DATA_DE_LABS = [
           "Mar 15",
           "Jue 17"
         ],
-        "horario": "18 a 20 h"
+        "horario": "17 a 19 h"
       }
     ]
   },
@@ -457,7 +488,7 @@ window.RAW_DATA_DE_LABS = [
           "Mar 15",
           "Jue 17"
         ],
-        "horario": "18 a 20 h"
+        "horario": "17 a 19 h"
       }
     ]
   },
@@ -529,7 +560,7 @@ window.RAW_DATA_DE_LABS = [
         "id": "crea-tu-propio-juego-de-mesa-1",
         "dias": [
           "Lun 14",
-          "Mié 16"
+          "Jue 17"
         ],
         "horario": "13 a 15 h"
       }
@@ -571,7 +602,7 @@ window.RAW_DATA_DE_LABS = [
     "disciplina": "Programación",
     "descripcion": "Los tumonians recibirán una introducción a la programación orientada a objetos, programando un juego de adivinanza de palabras que pueden personalizan con sus propias pistas, imágenes y palabras.",
     "encuentros": 3,
-    "horasTotales": 9,
+    "horasTotales": 12,
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
@@ -606,8 +637,8 @@ window.RAW_DATA_DE_LABS = [
     "titulo": "Ilustradores de portadas: taller de ilustración editorial para libros",
     "disciplina": "Dibujo",
     "descripcion": "Diseñamos e ilustramos la portada de un libro, desde la idea hasta la pieza final.",
-    "encuentros": 2,
-    "horasTotales": 6,
+    "encuentros": 1,
+    "horasTotales": 3,
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
@@ -620,8 +651,7 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "ilustradores-de-portadas-1",
         "dias": [
-          "Lun 14",
-          "Jue 17"
+          "Lun 14"
         ],
         "horario": "9 a 12 h"
       }
@@ -652,34 +682,8 @@ window.RAW_DATA_DE_LABS = [
     ]
   },
   {
-    "id": "laboratorio-de-historieta",
-    "titulo": "Taller de historieta: ¡Tu personaje tiene una historia para contar!",
-    "disciplina": "Dibujo",
-    "descripcion": "Cada participante creará en Photoshop una historieta de cuatro viñetas con temática \"la amistad\", protagonizada por el personaje que diseñó en Dibujo de Nivel 1",
-    "encuentros": 2,
-    "horasTotales": 6,
-    "minParticipantes": 1,
-    "maxParticipantes": 18,
-    "requisito": {
-      "texto": "Dibujo I completado",
-      "workshops": [
-        "drawing"
-      ]
-    },
-    "comisiones": [
-      {
-        "id": "laboratorio-de-historieta-1",
-        "dias": [
-          "Lun 14",
-          "Mié 16"
-        ],
-        "horario": "13 a 16 h"
-      }
-    ]
-  },
-  {
     "id": "movimiento-infinito",
-    "titulo": "Acercamiento a la animación: taller de loop animado",
+    "titulo": "Movimiento infinito: taller de loop animado",
     "disciplina": "Dibujo",
     "descripcion": "Un primer acercamiento a la animación a través de Photoshop: cada participante dibujará y animará, fotograma a fotograma, un animal u objeto asignado al azar para crear un GIF en loop de hasta 7 segundos",
     "encuentros": 2,
@@ -726,6 +730,36 @@ window.RAW_DATA_DE_LABS = [
           "Jue 17"
         ],
         "horario": "14 a 16 h"
+      }
+    ]
+  },
+  {
+    "id": "autorretrato-collage",
+    "titulo": "Autorretrato: collage de tus recuerdos",
+    "disciplina": "Dibujo + Fotografía",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 3,
+    "minParticipantes": 1,
+    "maxParticipantes": 18,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "autorretrato-collage-1",
+        "dias": [
+          "Lun 14"
+        ],
+        "horario": "13 a 16 h"
+      },
+      {
+        "id": "autorretrato-collage-2",
+        "dias": [
+          "Mié 16"
+        ],
+        "horario": "13 a 16 h"
       }
     ]
   }

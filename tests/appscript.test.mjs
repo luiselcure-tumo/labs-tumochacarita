@@ -102,7 +102,7 @@ test("should keep a student in the padron when their only completed-sheet row di
 
   // Act
   const sinRequisito = post({ ...base, dni: "40666666", comisionId: LETTERING });
-  const conRequisito = post({ ...base, dni: "40666666", comisionId: "macrofotografia-1" });
+  const conRequisito = post({ ...base, dni: "40666666", comisionId: "fotomontaje-con-photoshop-1" });
 
   // Assert
   assert.equal(sinRequisito.status, "ok");

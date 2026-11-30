@@ -120,6 +120,13 @@ const DISCIPLINAS = {
         art: "3D",
         label: "Modelado 3D + Videojuegos"
     },
+    "Dibujo + Fotografía": {
+        slug: "dibujo-fotografia",
+        color: "#54669B",
+        icon: "assets/icons/drawing.png",
+        art: "drawing",
+        label: "Dibujo + Fotografía"
+    },
     "Música + Cine": {
         slug: "musica-cine",
         color: "#71236B",
@@ -217,13 +224,13 @@ const WEEKS = [
     { id: "14-17", page: "semana-14-17.html", days: ["Lun 14", "Mar 15", "Mié 16", "Jue 17"] }
 ];
 
-// Workshops announced by discipline only, shown while their week has none loaded in data_de_labs.json.
+// Workshops announced without horario or cupo, shown while their week has none loaded in data_de_labs.json.
 // They are not in the catalog, so nobody can enroll in them.
 const PROXIMOS = [
-    { dia: "Mié 9", disciplinas: ["Dibujo", "Fotografía"], slug: "dibujo-fotografia" },
-    { dia: "Mié 9", disciplinas: ["GenAI", "Programación"], slug: "genai-programacion" },
-    { dia: "Jue 10", disciplinas: ["Cine", "Música"], slug: "musica-cine" },
-    { dia: "Jue 10", disciplinas: ["Modelado 3D", "Videojuegos"], slug: "3d-videojuegos" }
+    { dia: "Mié 9", disciplinas: ["Dibujo", "Fotografía"], slug: "dibujo-fotografia", titulo: "Photozine" },
+    { dia: "Mié 9", disciplinas: ["GenAI", "Programación"], slug: "genai-programacion", titulo: "Computer vision" },
+    { dia: "Jue 10", disciplinas: ["Cine", "Música"], slug: "musica-cine", titulo: "Cine y música: creá tu diseño sonoro" },
+    { dia: "Jue 10", disciplinas: ["Modelado 3D", "Videojuegos"], slug: "3d-videojuegos", titulo: "Tumo Sims" }
 ];
 
 function weekOf(comision) {
@@ -235,11 +242,13 @@ function labPageUrl(lab, comision = lab.comisiones[0]) {
     return `${weekOf(comision).page}#lab=${encodeURIComponent(lab.id)}`;
 }
 
+const DIAS = { Lun: "Lunes", Mar: "Martes", "Mié": "Miércoles", Jue: "Jueves" };
+
 // Strip with the comision's days
 function comisionDaysHtml(comision) {
     const cells = comision.dias.map(d => {
         const [dow, num] = d.split(" ");
-        return `<span class="com-day"><small>${escapeHtml(dow)}</small><b>${escapeHtml(num)}</b></span>`;
+        return `<span class="com-day"><small>${escapeHtml(DIAS[dow] || dow)}</small><b>${escapeHtml(num)}</b></span>`;
     }).join("");
     return `<span class="com-strip" aria-hidden="true">${cells}</span>`;
 }
@@ -286,7 +295,7 @@ function processRawLabs(rawList) {
             titulo: item.titulo,
             disciplina: item.disciplina,
             disciplinaMeta: discMeta,
-            descripcion: item.descripcion || "Propuesta práctica intensiva junto al equipo de TUMO Chacarita.",
+            descripcion: item.descripcion,
             horasTotales: formatHoras(item.horasTotales),
             minParticipantes: item.minParticipantes,
             maxParticipantes: item.maxParticipantes,

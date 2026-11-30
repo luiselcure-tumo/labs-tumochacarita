@@ -16,7 +16,7 @@ let openPanelId = null;
 // Animation number (1-33, matches .anim-lab--N in style.css) for each lab id
 const ANIM_BY_LAB = {
     "tu-celular-tu-camara-profesional": 1,
-    "macrofotografia": 2,
+    "fotomontaje-con-photoshop": 22,
     "lightpainting": 3,
     "sintesis-y-diseno-sonoro": 4,
     "samples": 5,
@@ -34,9 +34,11 @@ const ANIM_BY_LAB = {
     "adivinanza-de-palabras": 19,
     "ilustradores-de-portadas": 27,
     "taller-de-lettering": 26,
-    "laboratorio-de-historieta": 28,
     "movimiento-infinito": 29,
-    "museo-interactivo": 32
+    "museo-interactivo": 32,
+    "cine-un-buen-dia": 33,
+    "cine-despues-de-un-buen-dia": 33,
+    "autorretrato-collage": 21
 };
 
 function getLabAnimation(lab) {
@@ -429,6 +431,7 @@ function fillPanel(lab) {
     $("[data-lab-title]").textContent = lab.titulo;
     $("[data-lab-kicker]").textContent = `${encuentrosTexto(lab.comisiones)} · ${lab.horasTotales}`;
     $("[data-lab-intro]").textContent = lab.descripcion;
+    $("[data-lab-intro]").hidden = !lab.descripcion;
     const available = lab.comisiones.filter(c => countsPending || isComisionAvailable(c, remoteCounts));
     if (!available.some(c => c.id === panelComisionId)) panelComisionId = null;
     if (!panelComisionId && lab.comisiones.length === 1 && available.length === 1) panelComisionId = available[0].id;
@@ -635,7 +638,7 @@ function labsOfWeek(labs, weekId) {
         .filter(l => l.comisiones.length);
 }
 
-// Cards without name or enrollment for a week whose workshops are not loaded yet.
+// Cards without enrollment for a week whose workshops are not loaded yet.
 function renderProximos(weekId) {
     const wrap = $("[data-lab-cards]");
     const proximos = PROXIMOS.filter(p => weekOf({ dias: [p.dia] }).id === weekId);
@@ -643,17 +646,18 @@ function renderProximos(weekId) {
     wrap.innerHTML = proximos.map(p => {
         const metas = p.disciplinas.map(d => DISCIPLINAS[d]);
         const label = metas.map(m => m.label).join(" + ");
-        const dia = p.dia.replace("Mié", "Miércoles").replace("Jue", "Jueves");
+        const dia = p.dia.replace(/^\S+/, d => DIAS[d] || d);
         const icons = metas.map(m => `<img src="${escapeHtml(m.icon)}" alt="">`).join("<b>+</b>");
         return `
-            <article class="card card--${escapeHtml(p.slug)} card--proximo" aria-label="${escapeHtml(`${label}, ${dia} de diciembre`)}">
+            <article class="card card--${escapeHtml(p.slug)} card--proximo" aria-label="${escapeHtml(`${p.titulo}: ${label}, ${dia} de diciembre`)}">
                 <div class="card__media">
                     <div class="card__status-wrap"><span class="card__status-pill state--pending">Próximamente</span></div>
                     <div class="card__icons" aria-hidden="true">${icons}</div>
                 </div>
                 <div class="card__discipline-badge">${escapeHtml(label)}</div>
+                <h3 class="card__title">${escapeHtml(p.titulo)}</h3>
                 <div class="card__coms">
-                    <div class="card__com">${comisionDaysHtml({ dias: [p.dia] })}<span class="card__dia">${escapeHtml(dia)}</span></div>
+                    <div class="card__com">${comisionDaysHtml({ dias: [p.dia] })}</div>
                 </div>
             </article>`;
     }).join("") || '<p class="cartelera-msg">La oferta de Flash Labs estará disponible próximamente.</p>';
