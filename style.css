@@ -241,11 +241,18 @@ h3 { font-size: 1.25rem; font-weight: 800; }
     margin-bottom: 1.8rem;
     max-width: 48ch;
 }
+/* The two weeks side by side, the learning lab below across both */
 .hero__actions {
     display: grid;
-    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 30rem;
     gap: 1rem;
 }
+.hero__actions .btn { padding-inline: 1em; line-height: 1.25; text-align: center; }
+.hero__actions .btn:last-child { grid-column: 1 / -1; }
+.hero__actions .btn:not(:last-child) { display: block; }
+.hero__actions .btn span { display: block; }
 
 .hero__art {
     display: grid;
@@ -1649,8 +1656,8 @@ html[data-theme="green"] dialog {
     .nav__links a:not(.nav__week) { display: none; }
     .nav__links { gap: 1rem; }
     .nav__links a { font-size: 0.85rem; }
-    .hero__actions { width: 100%; }
-    .hero__actions .btn { padding-inline: 1em; }
+    .hero__actions { gap: 0.75rem; }
+    .hero__actions .btn { padding-inline: 0.5em; font-size: 1rem; }
     .cards { grid-template-columns: 1fr; }
 }
 
@@ -1743,6 +1750,22 @@ dialog.lab-panel[data-lab-panel].is-overflowing { overflow-y: auto; }
     font-size: 1.02rem;
     line-height: 1.5;
 }
+.lab-panel__more {
+    justify-self: start;
+    margin-top: calc(var(--gap) * -0.5);
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 800 0.95rem var(--font);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.lab-panel__more:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+/* Wins over the compact levels below, which cut or hide the description */
+dialog.lab-panel[data-lab-panel].is-expanded { overflow-y: auto; }
+dialog.lab-panel[data-lab-panel].is-expanded .lab-panel__intro { display: block; overflow: visible; }
 .lab-panel__label {
     display: block;
     margin-bottom: 0.45rem;

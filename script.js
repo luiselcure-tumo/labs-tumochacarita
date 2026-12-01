@@ -379,6 +379,7 @@ function renderCards() {
 let panelScrollY = 0;
 let panelComisionId = null;
 let panelClosing = false;
+let panelExpanded = false;
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -470,8 +471,28 @@ function updatePanelSignup(lab) {
 
 const FIT_LEVELS = ["fit-1", "fit-2", "fit-3", "fit-4", "fit-5", "fit-6"];
 
-// Adds compact levels one by one until the open panel fits the viewport without scrolling.
+// Fits the open panel; when that cuts the description, "Leer más" shows it whole and the panel scrolls.
 function fitPanel(panel) {
+    const scrollTop = panel.scrollTop;
+    const intro = $("[data-lab-intro]", panel);
+    const more = $("[data-lab-more]", panel);
+    const isCut = () => !intro.hidden && (!intro.offsetHeight || intro.scrollHeight > intro.clientHeight + 1);
+
+    panel.classList.remove("is-expanded");
+    more.hidden = true;
+    applyFitLevels(panel);
+    if (isCut()) {
+        more.hidden = false;
+        applyFitLevels(panel);
+        panel.classList.toggle("is-expanded", panelExpanded);
+    }
+    more.textContent = panelExpanded ? "Leer menos" : "Leer más";
+    more.setAttribute("aria-expanded", String(panelExpanded));
+    panel.scrollTop = scrollTop;
+}
+
+// Adds compact levels one by one until the open panel fits the viewport without scrolling.
+function applyFitLevels(panel) {
     panel.classList.remove(...FIT_LEVELS, "is-overflowing");
     const fits = () => panel.scrollHeight <= panel.clientHeight + 1;
     for (const level of FIT_LEVELS) {
@@ -488,6 +509,7 @@ function openPanel(id) {
     if (!lab || !panel) return;
 
     if (!panel.open && openPanelId !== id) panelComisionId = null;
+    if (!panel.open) panelExpanded = false;
     fillPanel(lab);
     if (panel.open) {
         fitPanel(panel);
@@ -516,7 +538,14 @@ function initPanel() {
     const panel = $("[data-lab-panel]");
     if (!panel) return;
     const closeBtn = $("[data-lab-close]", panel);
-    if (closeBtn) closeBtn.addEventListener("click", closePanel);
+    closeBtn.addEventListener("click", closePanel);
+    // Keeps the close button in view while the panel scrolls
+    panel.addEventListener("scroll", () => { closeBtn.style.translate = `0 ${panel.scrollTop}px`; });
+    $("[data-lab-more]", panel).addEventListener("click", () => {
+        panelExpanded = !panelExpanded;
+        fitPanel(panel);
+        if (!panelExpanded) panel.scrollTop = 0;
+    });
     window.addEventListener("resize", () => {
         if (panel.open) fitPanel(panel);
     });
