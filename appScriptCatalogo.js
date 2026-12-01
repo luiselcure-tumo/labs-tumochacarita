@@ -11,7 +11,7 @@ var CATALOGO = {
     "requisitos": [
       "photography"
     ],
-    "requisitoTexto": "Foto I completado"
+    "requisitoTexto": "Foto I completado o en curso"
   },
   "tu-celular-tu-camara-profesional-2": {
     "labId": "tu-celular-tu-camara-profesional",
@@ -24,7 +24,7 @@ var CATALOGO = {
     "requisitos": [
       "photography"
     ],
-    "requisitoTexto": "Foto I completado"
+    "requisitoTexto": "Foto I completado o en curso"
   },
   "tu-celular-tu-camara-profesional-3": {
     "labId": "tu-celular-tu-camara-profesional",
@@ -37,7 +37,7 @@ var CATALOGO = {
     "requisitos": [
       "photography"
     ],
-    "requisitoTexto": "Foto I completado"
+    "requisitoTexto": "Foto I completado o en curso"
   },
   "fotomontaje-con-photoshop-1": {
     "labId": "fotomontaje-con-photoshop",
@@ -50,7 +50,7 @@ var CATALOGO = {
     "requisitos": [
       "photography"
     ],
-    "requisitoTexto": "Foto I completado"
+    "requisitoTexto": "Foto I completado o en curso"
   },
   "lightpainting-1": {
     "labId": "lightpainting",
@@ -63,7 +63,7 @@ var CATALOGO = {
     "requisitos": [
       "photography"
     ],
-    "requisitoTexto": "Foto I completado"
+    "requisitoTexto": "Foto I completado o en curso"
   },
   "sintesis-y-diseno-sonoro-1": {
     "labId": "sintesis-y-diseno-sonoro",
@@ -76,7 +76,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "samples-1": {
     "labId": "samples",
@@ -89,7 +89,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "samples-2": {
     "labId": "samples",
@@ -102,7 +102,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "del-meme-al-hit-1": {
     "labId": "del-meme-al-hit",
@@ -115,7 +115,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "del-meme-al-hit-2": {
     "labId": "del-meme-al-hit",
@@ -128,7 +128,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "del-meme-al-hit-3": {
     "labId": "del-meme-al-hit",
@@ -141,7 +141,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "del-meme-al-hit-4": {
     "labId": "del-meme-al-hit",
@@ -154,7 +154,7 @@ var CATALOGO = {
     "requisitos": [
       "music"
     ],
-    "requisitoTexto": "Música I completado"
+    "requisitoTexto": "Música I completado o en curso"
   },
   "edicion-de-trailers-1": {
     "labId": "edicion-de-trailers",
@@ -387,7 +387,7 @@ var CATALOGO = {
     "requisitos": [
       "game_development"
     ],
-    "requisitoTexto": "Videojuegos I completado"
+    "requisitoTexto": "Videojuegos I completado o en curso"
   },
   "pelea-de-verano-ii-1": {
     "labId": "pelea-de-verano",
@@ -400,7 +400,7 @@ var CATALOGO = {
     "requisitos": [
       "game_development"
     ],
-    "requisitoTexto": "Videojuegos I completado"
+    "requisitoTexto": "Videojuegos I completado o en curso"
   },
   "pelea-de-verano-i-2": {
     "labId": "pelea-de-verano",
@@ -413,7 +413,7 @@ var CATALOGO = {
     "requisitos": [
       "game_development"
     ],
-    "requisitoTexto": "Videojuegos I completado"
+    "requisitoTexto": "Videojuegos I completado o en curso"
   },
   "pelea-de-verano-ii-2": {
     "labId": "pelea-de-verano",
@@ -426,7 +426,7 @@ var CATALOGO = {
     "requisitos": [
       "game_development"
     ],
-    "requisitoTexto": "Videojuegos I completado"
+    "requisitoTexto": "Videojuegos I completado o en curso"
   },
   "crea-tu-propio-juego-de-mesa-1": {
     "labId": "crea-tu-propio-juego-de-mesa",
@@ -472,7 +472,7 @@ var CATALOGO = {
     "requisitos": [
       "programming"
     ],
-    "requisitoTexto": "Programación I completado"
+    "requisitoTexto": "Programación I completado o en curso"
   },
   "adivinanza-de-palabras-2": {
     "labId": "adivinanza-de-palabras",
@@ -485,7 +485,7 @@ var CATALOGO = {
     "requisitos": [
       "programming"
     ],
-    "requisitoTexto": "Programación I completado"
+    "requisitoTexto": "Programación I completado o en curso"
   },
   "ilustradores-de-portadas-1": {
     "labId": "ilustradores-de-portadas",
@@ -498,7 +498,7 @@ var CATALOGO = {
     "requisitos": [
       "drawing"
     ],
-    "requisitoTexto": "Dibujo I completado"
+    "requisitoTexto": "Dibujo I completado o en curso"
   },
   "taller-de-lettering-1": {
     "labId": "taller-de-lettering",
@@ -522,7 +522,7 @@ var CATALOGO = {
     "requisitos": [
       "drawing"
     ],
-    "requisitoTexto": "Dibujo I completado"
+    "requisitoTexto": "Dibujo I completado o en curso"
   },
   "museo-interactivo-1": {
     "labId": "museo-interactivo",
@@ -535,7 +535,7 @@ var CATALOGO = {
     "requisitos": [
       "3d_modeling"
     ],
-    "requisitoTexto": "Modelado 3D I completado"
+    "requisitoTexto": "Modelado 3D I completado o en curso"
   },
   "autorretrato-collage-1": {
     "labId": "autorretrato-collage",

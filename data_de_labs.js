@@ -10,7 +10,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 8,
     "maxParticipantes": 14,
     "requisito": {
-      "texto": "Foto I completado",
+      "texto": "Foto I completado o en curso",
       "workshops": [
         "photography"
       ]
@@ -49,7 +49,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 14,
     "requisito": {
-      "texto": "Foto I completado",
+      "texto": "Foto I completado o en curso",
       "workshops": [
         "photography"
       ]
@@ -74,7 +74,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 5,
     "maxParticipantes": 14,
     "requisito": {
-      "texto": "Foto I completado",
+      "texto": "Foto I completado o en curso",
       "workshops": [
         "photography"
       ]
@@ -99,7 +99,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Música I completado",
+      "texto": "Música I completado o en curso",
       "workshops": [
         "music"
       ]
@@ -126,7 +126,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Música I completado",
+      "texto": "Música I completado o en curso",
       "workshops": [
         "music"
       ]
@@ -158,7 +158,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Música I completado",
+      "texto": "Música I completado o en curso",
       "workshops": [
         "music"
       ]
@@ -497,7 +497,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Videojuegos I completado",
+      "texto": "Videojuegos I completado o en curso",
       "workshops": [
         "game_development"
       ]
@@ -601,7 +601,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Programación I completado",
+      "texto": "Programación I completado o en curso",
       "workshops": [
         "programming"
       ]
@@ -637,7 +637,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Dibujo I completado",
+      "texto": "Dibujo I completado o en curso",
       "workshops": [
         "drawing"
       ]
@@ -686,7 +686,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
-      "texto": "Dibujo I completado",
+      "texto": "Dibujo I completado o en curso",
       "workshops": [
         "drawing"
       ]
@@ -712,7 +712,7 @@ window.RAW_DATA_DE_LABS = [
     "minParticipantes": 1,
     "maxParticipantes": 14,
     "requisito": {
-      "texto": "Modelado 3D I completado",
+      "texto": "Modelado 3D I completado o en curso",
       "workshops": [
         "3d_modeling"
       ]

@@ -10,7 +10,7 @@ var PADRON_SHEET_COMPLETED = "WSH COMPLETED";
 var PADRON_SHEET_ONGOING = "ONGOING WSH";
 var PADRON_SHEET_ALUMNOS = "BACK";
 var PADRON_ESTADOS_ACTIVOS = ["aceptada"];
-var PADRON_CACHE_KEY = "padron_v2";
+var PADRON_CACHE_KEY = "padron_v3";
 var PADRON_CACHE_SECONDS = 600;
 var MAX_LABS_POR_ESTUDIANTE = 2;
 var DOMINIOS_CORREO = ["tumo.world", "tumo.ar"];
@@ -54,7 +54,8 @@ function columnIndex(headerRow, name) {
   return -1;
 }
 
-// Returns { dni: ["photography", ...completed level-I workshop keys] } for every student in the padron.
+// Returns { dni: ["photography", ...workshop keys completed or ongoing] } for every student in the padron.
+// An ongoing workshop counts as done: it ends before the Flash Labs start.
 // Throws when the padron cannot be read, so callers fail closed.
 function loadPadron() {
   var cache = CacheService.getScriptCache();
@@ -101,14 +102,15 @@ function loadPadron() {
 
   rows = ongoing.getDataRange().getValues();
   iDni = columnIndex(rows[0], "DNI");
-  if (iDni < 0) throw new Error("Unexpected columns in " + PADRON_SHEET_ONGOING);
+  var iOngoing = columnIndex(rows[0], "OngoingEvent");
+  if (iDni < 0 || iOngoing < 0) throw new Error("Unexpected columns in " + PADRON_SHEET_ONGOING);
   var levelCols = [];
   for (var c = 0; c < rows[0].length; c++) {
     if (/_I$/.test(String(rows[0][c]).trim())) levelCols.push(c);
   }
   for (r = 1; r < rows.length; r++) {
     var dni = normalizeDni(rows[r][iDni]);
-    addStudent(dni);
+    addCompleted(dni, workshopKey(rows[r][iOngoing]));
     for (var k = 0; k < levelCols.length; k++) {
       if (/^completed/i.test(String(rows[r][levelCols[k]]).trim())) {
         addCompleted(dni, workshopKey(rows[0][levelCols[k]]));

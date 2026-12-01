@@ -40,7 +40,7 @@ const ALUMNOS = [
   ["1", "DNI", "40111111", "Aceptada"],
 ];
 
-function setup({ inscriptos = [], padronAvailable = true } = {}) {
+function setup({ inscriptos = [], padronAvailable = true, ongoing = ONGOING } = {}) {
   const sheet = makeSheet(inscriptos.map((r) => [...r]));
   const ctx = {
     console: { error() {} },
@@ -51,7 +51,7 @@ function setup({ inscriptos = [], padronAvailable = true } = {}) {
       }),
       openById: () => {
         if (!padronAvailable) throw new Error("no access");
-        const tabs = { "WSH COMPLETED": makeSheet(COMPLETED), "ONGOING WSH": makeSheet(ONGOING), BACK: makeSheet(ALUMNOS) };
+        const tabs = { "WSH COMPLETED": makeSheet(COMPLETED), "ONGOING WSH": makeSheet(ongoing), BACK: makeSheet(ALUMNOS) };
         return { getSheetByName: (n) => tabs[n] || null };
       },
     },
@@ -132,8 +132,32 @@ test("should reject when the student lacks the required level I", () => {
   assert.equal(post({ ...base, dni: "40222222", comisionId: FOTO }).status, "requisito_no_cumplido");
 });
 
-test("should reject when the required workshop is only ongoing", () => {
+test("should accept when the required workshop is ongoing", () => {
   const { post } = setup();
+  assert.equal(post({ ...base, dni: "40444444", comisionId: "samples-1" }).status, "ok");
+});
+
+test("should reject when the ongoing workshop is not the required one", () => {
+  const { post } = setup();
+  assert.equal(post({ ...base, dni: "40444444", comisionId: FOTO }).status, "requisito_no_cumplido");
+  assert.equal(post({ ...base, dni: "40444444", comisionId: PORTADAS }).status, "requisito_no_cumplido");
+});
+
+test("should match every required workshop by its name in OngoingEvent", () => {
+  const names = ["Game Development I", "Music I", "Photography I", "Drawing I", "Programming I", "3D Modeling I"];
+  const { ctx } = setup();
+  const keys = new Set(Object.values(ctx.CATALOGO).flatMap((c) => c.requisitos));
+  assert.deepEqual([...keys].sort(), names.map((n) => ctx.workshopKey(n)).sort());
+});
+
+test("should fail closed when the ongoing sheet has no OngoingEvent column", () => {
+  const { post } = setup({ ongoing: [["TumoID", "DNI", "Music_I"], ["4", "40444444", "Completed"]] });
+  assert.equal(post({ ...base, dni: "40444444", comisionId: LETTERING }).status, "padron_no_disponible");
+});
+
+test("should still register a student whose OngoingEvent is empty", () => {
+  const { post } = setup({ ongoing: [["TumoID", "DNI", "OngoingEvent", "Music_I"], ["4", "40444444", "", "Prerequisite Done"]] });
+  assert.equal(post({ ...base, dni: "40444444", comisionId: LETTERING }).status, "ok");
   assert.equal(post({ ...base, dni: "40444444", comisionId: "samples-1" }).status, "requisito_no_cumplido");
 });
 

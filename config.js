@@ -21,7 +21,7 @@ const EVENT = {
     rules: [
         "Exclusivo para estudiantes de TUMO Chacarita.",
         "Cada estudiante puede inscribirse en hasta dos (2) Flash Labs distintos en total, entre las dos semanas.",
-        "Algunos Flash Labs piden tener completado el nivel I de un workshop.",
+        "Algunos Flash Labs piden tener completado o en curso el nivel I de un workshop.",
         "Se requiere completar Nombre y apellido, DNI y correo electrónico de TUMO (@tumo.world o @tumo.ar).",
         "Cada taller tiene un cupo limitado (Participantes Máximos). Una vez alcanzado, se marca como 'No disponible'.",
         "La confirmación de la vacante se notifica por correo electrónico oficial de TUMO.",
