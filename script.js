@@ -38,7 +38,11 @@ const ANIM_BY_LAB = {
     "museo-interactivo": 32,
     "cine-un-buen-dia": 33,
     "cine-despues-de-un-buen-dia": 33,
-    "autorretrato-collage": 21
+    "autorretrato-collage": 21,
+    "photozine": 21,
+    "computer-vision": 31,
+    "cine-y-musica-diseno-sonoro": 33,
+    "tumo-sims": 15
 };
 
 function getLabAnimation(lab) {
@@ -638,36 +642,6 @@ function labsOfWeek(labs, weekId) {
         .filter(l => l.comisiones.length);
 }
 
-// Cards without enrollment for a week whose workshops are not loaded yet.
-function renderProximos(weekId) {
-    const wrap = $("[data-lab-cards]");
-    const proximos = PROXIMOS.filter(p => weekOf({ dias: [p.dia] }).id === weekId);
-    wrap.removeAttribute("aria-busy");
-    wrap.innerHTML = proximos.map(p => {
-        const metas = p.disciplinas.map(d => DISCIPLINAS[d]);
-        const label = metas.map(m => m.label).join(" + ");
-        const dia = p.dia.replace(/^\S+/, d => DIAS[d] || d);
-        const icons = metas.map(m => `<img src="${escapeHtml(m.icon)}" alt="">`).join("<b>+</b>");
-        return `
-            <article class="card card--${escapeHtml(p.slug)} card--proximo" aria-label="${escapeHtml(`${p.titulo}: ${label}, ${dia} de diciembre, ${p.horario}`)}">
-                <div class="card__media">
-                    <div class="card__status-wrap"><span class="card__status-pill state--pending">Próximamente</span></div>
-                    <div class="card__icons" aria-hidden="true">${icons}</div>
-                </div>
-                <div class="card__discipline-badge">${escapeHtml(label)}</div>
-                <h3 class="card__title">${escapeHtml(p.titulo)}</h3>
-                <div class="card__coms">
-                    <div class="card__com">
-                        <span class="card__com-text">
-                            ${comisionDaysHtml({ dias: [p.dia] })}
-                            ${comisionTimeHtml(p)}
-                        </span>
-                    </div>
-                </div>
-            </article>`;
-    }).join("") || '<p class="cartelera-msg">La oferta de Flash Labs estará disponible próximamente.</p>';
-}
-
 // Learning lab section: always on the home page, and on the page of its week once it has days.
 function renderLearningLab(weekId) {
     const section = $("[data-learning-lab]");
@@ -735,10 +709,6 @@ async function initCartelera() {
         }
 
         allLabs = labsOfWeek(allLabs, weekId);
-        if (!allLabs.length) {
-            renderProximos(weekId);
-            return;
-        }
         $$("[data-cartelera-tools]").forEach(el => { el.hidden = false; });
 
         renderFilters();

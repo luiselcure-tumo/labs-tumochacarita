@@ -722,12 +722,6 @@ a.card__com:focus-visible {
     box-shadow: none;
 }
 
-/* Announced workshop without name yet: nothing to open */
-.card--proximo:hover { transform: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12); }
-.card--proximo .card__coms { margin: auto 0 0; }
-.card__icons { display: flex; align-items: center; gap: 0.9rem; font-size: 2rem; }
-.card__icons img { width: 72px; height: 72px; object-fit: contain; }
-
 /* Learning lab: one wide banner, unlike the Flash Lab cards */
 .learning-lab { padding-block: 1.5rem; }
 .learning-lab__card {

@@ -17,10 +17,10 @@ const EVENT = {
     price: "Gratuito",
     contact: "familias.chacarita@tumo.ar",
     emailDomain: "@tumo.world",
-    maxInscripcionesPorEstudiante: 2,
+    maxInscripcionesPorSemana: 2,
     rules: [
         "Exclusivo para estudiantes de TUMO Chacarita.",
-        "Cada estudiante puede inscribirse en hasta dos (2) Flash Labs distintos de diciembre.",
+        "Cada estudiante puede inscribirse en hasta dos (2) Flash Labs distintos por semana.",
         "Algunos Flash Labs piden tener completado el nivel I de un workshop.",
         "Se requiere completar Nombre y apellido, DNI y correo electrónico de TUMO (@tumo.world o @tumo.ar).",
         "Cada taller tiene un cupo limitado (Participantes Máximos). Una vez alcanzado, se marca como 'No disponible'.",
@@ -33,7 +33,7 @@ const EVENT = {
         ["¿Quiénes pueden participar?", 
          "Cualquier estudiante activo de TUMO Chacarita. Algunos Flash Labs tienen requisitos: los explicamos más abajo."],
         ["¿Me puedo anotar en más de un Flash Lab?", 
-         "Sí, podés inscribirte en hasta dos (2) Flash Labs distintos, siempre que no repitas el mismo taller."],
+         "Sí, podés inscribirte en hasta dos (2) Flash Labs distintos por semana, siempre que no repitas el mismo taller."],
         ["¿Qué datos me piden para inscribirme?", 
          "Tu nombre y apellido, DNI y tu correo electrónico de TUMO (@tumo.world o @tumo.ar)."],
         ["¿Qué pasa si un taller dice 'No disponible'?", 
@@ -208,9 +208,16 @@ function getLabVacantes(lab, remoteCounts = null) {
 }
 
 // Local pre-checks only; the Apps Script enforces these rules.
-function getInscripcionesCountByDNI(dni) {
+// Enrollments in the comision's week; a record whose comision is no longer in labs counts in every week.
+function getInscripcionesCountByDNI(dni, comision, labs) {
     const cleanedDNI = cleanDoc(dni);
-    return getLocalInscripciones().filter(item => cleanDoc(item.dni) === cleanedDNI).length;
+    const week = weekOf(comision);
+    const byId = new Map(labs.flatMap(l => l.comisiones).map(c => [c.id, c]));
+    return getLocalInscripciones().filter(item => {
+        if (cleanDoc(item.dni) !== cleanedDNI) return false;
+        const known = byId.get(item.comisionId);
+        return !known || weekOf(known) === week;
+    }).length;
 }
 
 function isAlreadyInscripto(dni, labId) {
@@ -222,15 +229,6 @@ function isAlreadyInscripto(dni, labId) {
 const WEEKS = [
     { id: "9-10", page: "semana-9-10.html", days: ["Mié 9", "Jue 10"] },
     { id: "14-17", page: "semana-14-17.html", days: ["Lun 14", "Mar 15", "Mié 16", "Jue 17"] }
-];
-
-// Workshops announced without cupo, shown while their week has none loaded in data_de_labs.json.
-// They are not in the catalog, so nobody can enroll in them.
-const PROXIMOS = [
-    { dia: "Mié 9", horario: "12 a 16 h", disciplinas: ["Dibujo", "Fotografía"], slug: "dibujo-fotografia", titulo: "Photozine" },
-    { dia: "Mié 9", horario: "12 a 16 h", disciplinas: ["GenAI", "Programación"], slug: "genai-programacion", titulo: "Computer vision" },
-    { dia: "Jue 10", horario: "12 a 16 h", disciplinas: ["Cine", "Música"], slug: "musica-cine", titulo: "Cine y música: creá tu diseño sonoro" },
-    { dia: "Jue 10", horario: "12 a 16 h", disciplinas: ["Modelado 3D", "Videojuegos"], slug: "3d-videojuegos", titulo: "Tumo Sims" }
 ];
 
 // Announced apart from the Flash Labs: it has no cards, filters or enrollment.

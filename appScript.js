@@ -12,7 +12,7 @@ var PADRON_SHEET_ALUMNOS = "BACK";
 var PADRON_ESTADOS_ACTIVOS = ["aceptada"];
 var PADRON_CACHE_KEY = "padron_v2";
 var PADRON_CACHE_SECONDS = 600;
-var MAX_LABS_POR_ESTUDIANTE = 2;
+var MAX_LABS_POR_SEMANA = 2;
 var DOMINIOS_CORREO = ["tumo.world", "tumo.ar"];
 
 var COL = { fecha: 0, nombre: 1, dni: 2, correo: 3, taller: 4, dias: 5, horario: 6, disciplina: 7, comision: 8 };
@@ -235,7 +235,7 @@ function registrarInscripcion(params) {
 
     var sheet = getInscriptosSheet();
     var data = sheet.getDataRange().getValues();
-    var labsDelAlumno = 0;
+    var labsEnLaSemana = 0;
     var yaEnEsteLab = false;
     var inscriptosEnComision = 0;
 
@@ -243,7 +243,8 @@ function registrarInscripcion(params) {
       var rowComision = String(data[i][COL.comision] || "").trim();
       var rowLabId = CATALOGO[rowComision] ? CATALOGO[rowComision].labId : String(data[i][COL.taller]).trim().toLowerCase();
       if (normalizeDni(data[i][COL.dni]) === dni) {
-        labsDelAlumno++;
+        // A row whose comision is no longer in the catalog counts in every week
+        if (!CATALOGO[rowComision] || CATALOGO[rowComision].semana === comision.semana) labsEnLaSemana++;
         if (rowLabId === comision.labId) yaEnEsteLab = true;
       }
       if (rowComision === comisionId) inscriptosEnComision++;
@@ -252,8 +253,8 @@ function registrarInscripcion(params) {
     if (yaEnEsteLab) {
       return jsonResponse({ status: "ya_inscripto", message: "Ya tenés una inscripción registrada en este Flash Lab." });
     }
-    if (labsDelAlumno >= MAX_LABS_POR_ESTUDIANTE) {
-      return jsonResponse({ status: "limite_alcanzado", message: "Ya alcanzaste el límite de " + MAX_LABS_POR_ESTUDIANTE + " Flash Labs por estudiante." });
+    if (labsEnLaSemana >= MAX_LABS_POR_SEMANA) {
+      return jsonResponse({ status: "limite_alcanzado", message: "Ya alcanzaste el límite de " + MAX_LABS_POR_SEMANA + " Flash Labs en esa semana." });
     }
     if (inscriptosEnComision >= comision.cupo) {
       return jsonResponse({ status: "no_disponible", message: "Esta comisión ya alcanzó el cupo máximo de " + comision.cupo + " participantes." });

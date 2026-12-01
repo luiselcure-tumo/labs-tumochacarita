@@ -13,7 +13,9 @@ SOURCE = ROOT / "data_de_labs.json"
 WEB_OUT = ROOT / "data_de_labs.js"
 CATALOG_OUT = ROOT / "appScriptCatalogo.js"
 
-VALID_DAYS = {"Mié 9", "Jue 10", "Lun 14", "Mar 15", "Mié 16", "Jue 17"}
+# Same weeks as WEEKS in config.js. The enrollment limit applies per week.
+WEEKS = {"9-10": {"Mié 9", "Jue 10"}, "14-17": {"Lun 14", "Mar 15", "Mié 16", "Jue 17"}}
+VALID_DAYS = set().union(*WEEKS.values())
 VALID_WORKSHOPS = {"photography", "music", "game_development", "programming", "drawing", "3d_modeling"}
 REQUIRED_LAB_KEYS = {"id", "titulo", "disciplina", "descripcion", "encuentros", "horasTotales",
                      "minParticipantes", "maxParticipantes", "requisito", "comisiones"}
@@ -48,7 +50,17 @@ EXPECTED = {
     "movimiento-infinito": (18, 1, ["drawing"], [([M, J], "16 a 19 h")]),
     "museo-interactivo": (14, 1, ["3d_modeling"], [([M, J], "14 a 16 h")]),
     "autorretrato-collage": (18, 1, [], [([L], "16 a 19 h"), ([X], "16 a 19 h")]),
+    # Week 9-10: cupo and requirements given by the team
+    "photozine": (18, 1, [], [(["Mié 9"], "12 a 16 h")]),
+    "computer-vision": (18, 1, [], [(["Mié 9"], "12 a 16 h")]),
+    "cine-y-musica-diseno-sonoro": (18, 1, [], [(["Jue 10"], "12 a 16 h")]),
+    "tumo-sims": (18, 1, [], [(["Jue 10"], "12 a 16 h")]),
 }
+
+
+def week_of(dias):
+    """Id of the only week that holds all the days, or None."""
+    return next((week for week, days in WEEKS.items() if dias and set(dias) <= days), None)
 
 
 def check_against_cronograma(labs):
@@ -100,6 +112,8 @@ def validate(labs):
             bad_days = set(com["dias"]) - VALID_DAYS
             if bad_days:
                 errors.append(f"{com['id']}: invalid days {sorted(bad_days)}")
+            elif week_of(com["dias"]) is None:
+                errors.append(f"{com['id']}: days must belong to one week")
             # A comision may override the lab's amount (same hours in fewer, longer days)
             encuentros = com.get("encuentros", lab["encuentros"])
             if len(com["dias"]) != encuentros:
@@ -118,6 +132,7 @@ def build_catalog(labs):
                 "taller": lab["titulo"],
                 "disciplina": lab["disciplina"],
                 "dias": " y ".join(com["dias"]),
+                "semana": week_of(com["dias"]),
                 "horario": com["horario"],
                 "cupo": com.get("cupo", lab["maxParticipantes"]),
                 "requisitos": lab["requisito"]["workshops"],

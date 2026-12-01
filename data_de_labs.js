@@ -762,5 +762,97 @@ window.RAW_DATA_DE_LABS = [
         "horario": "16 a 19 h"
       }
     ]
+  },
+  {
+    "id": "photozine",
+    "titulo": "Photozine",
+    "disciplina": "Dibujo + Fotografía",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 4,
+    "minParticipantes": 1,
+    "maxParticipantes": 18,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "photozine-1",
+        "dias": [
+          "Mié 9"
+        ],
+        "horario": "12 a 16 h"
+      }
+    ]
+  },
+  {
+    "id": "computer-vision",
+    "titulo": "Computer vision",
+    "disciplina": "GenAI + Programación",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 4,
+    "minParticipantes": 1,
+    "maxParticipantes": 18,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "computer-vision-1",
+        "dias": [
+          "Mié 9"
+        ],
+        "horario": "12 a 16 h"
+      }
+    ]
+  },
+  {
+    "id": "cine-y-musica-diseno-sonoro",
+    "titulo": "Cine y música: creá tu diseño sonoro",
+    "disciplina": "Música + Cine",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 4,
+    "minParticipantes": 1,
+    "maxParticipantes": 18,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "cine-y-musica-diseno-sonoro-1",
+        "dias": [
+          "Jue 10"
+        ],
+        "horario": "12 a 16 h"
+      }
+    ]
+  },
+  {
+    "id": "tumo-sims",
+    "titulo": "Tumo Sims",
+    "disciplina": "Modelado 3D + Videojuegos",
+    "descripcion": "",
+    "encuentros": 1,
+    "horasTotales": 4,
+    "minParticipantes": 1,
+    "maxParticipantes": 18,
+    "requisito": {
+      "texto": "Sin requisitos previos",
+      "workshops": []
+    },
+    "comisiones": [
+      {
+        "id": "tumo-sims-1",
+        "dias": [
+          "Jue 10"
+        ],
+        "horario": "12 a 16 h"
+      }
+    ]
   }
 ];

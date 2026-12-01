@@ -206,3 +206,39 @@ test("should list enrollments only when DNI and correo match", () => {
   const wrong = post({ accion: "consulta", dni: "40444444", correo: "otro@tumo.world" });
   assert.equal(wrong.inscripciones.length, 0);
 });
+
+const SEMANA_9 = ["photozine-1", "computer-vision-1", "cine-y-musica-diseno-sonoro-1", "tumo-sims-1"];
+
+test("should enroll any padron student in the week 9-10 labs, with cupo 18 and no requirements", () => {
+  for (const id of SEMANA_9) {
+    const { post } = setup();
+    const r = post({ ...base, dni: "40777777", comisionId: id });
+    assert.equal(r.status, "ok");
+    assert.equal(r.maxParticipantes, 18);
+    assert.equal(r.horario, "12 a 16 h");
+  }
+});
+
+test("should reject the 19th student of a week 9-10 lab", () => {
+  const full = Array.from({ length: 18 }, (_, i) => [new Date(), "X", `5000${1000 + i}`, "x@tumo.world", "Photozine", "Mié 9", "12 a 16 h", "", "photozine-1"]);
+  const { post } = setup({ inscriptos: [["h"], ...full] });
+  assert.equal(post({ ...base, dni: "40777777", comisionId: "photozine-1" }).status, "no_disponible");
+});
+
+test("should allow two labs in each week and reject a third in either", () => {
+  const { post } = setup();
+  const enroll = (comisionId) => post({ ...base, dni: "40777777", comisionId }).status;
+  assert.equal(enroll("photozine-1"), "ok");
+  assert.equal(enroll("tumo-sims-1"), "ok");
+  assert.equal(enroll("computer-vision-1"), "limite_alcanzado");
+  assert.equal(enroll(LETTERING), "ok");
+  assert.equal(enroll("hackea-al-chatbot-1"), "ok");
+  assert.equal(enroll("hackathon-ia-1"), "limite_alcanzado");
+});
+
+test("should count rows with an unknown comision in both weeks", () => {
+  const old = ["viejo-1", "viejo-2"].map((id) => [new Date(), "X", "40777777", "x@tumo.world", id, "", "", "", id]);
+  const { post } = setup({ inscriptos: [["h"], ...old] });
+  assert.equal(post({ ...base, dni: "40777777", comisionId: "photozine-1" }).status, "limite_alcanzado");
+  assert.equal(post({ ...base, dni: "40777777", comisionId: LETTERING }).status, "limite_alcanzado");
+});

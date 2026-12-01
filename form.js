@@ -8,6 +8,7 @@ const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => root.querySelectorAll(sel);
 
 const form = $("[data-signup]");
+let allLabs = [];
 let selectedLab = null;
 let selectedComision = null;
 let remoteCounts = null;
@@ -66,8 +67,8 @@ async function initForm() {
             throw new Error("No se pudo cargar la información de los talleres.");
         }
 
-        const labs = processRawLabs(rawData);
-        selectedLab = labs.find(l => l.id === labId || slugify(l.titulo) === slugify(labId));
+        allLabs = processRawLabs(rawData);
+        selectedLab = allLabs.find(l => l.id === labId || slugify(l.titulo) === slugify(labId));
 
         if (!selectedLab) {
             return showErrorMessage("El taller seleccionado no existe o no está disponible en la cartelera.");
@@ -244,9 +245,9 @@ form.addEventListener("submit", async (e) => {
         return;
     }
 
-    const maxPerStudent = EVENT.maxInscripcionesPorEstudiante;
-    if (getInscripcionesCountByDNI(dni) >= maxPerStudent) {
-        setHint("dni", `Desde este dispositivo ya registraste ${maxPerStudent} Flash Labs con este DNI. El máximo es ${maxPerStudent}.`, true);
+    const maxPerStudent = EVENT.maxInscripcionesPorSemana;
+    if (getInscripcionesCountByDNI(dni, selectedComision, allLabs) >= maxPerStudent) {
+        setHint("dni", `Desde este dispositivo ya registraste ${maxPerStudent} Flash Labs de esa semana con este DNI. El máximo es ${maxPerStudent} por semana.`, true);
         form.dni.focus();
         return;
     }
