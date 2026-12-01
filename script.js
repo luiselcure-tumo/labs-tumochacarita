@@ -649,7 +649,7 @@ function renderProximos(weekId) {
         const dia = p.dia.replace(/^\S+/, d => DIAS[d] || d);
         const icons = metas.map(m => `<img src="${escapeHtml(m.icon)}" alt="">`).join("<b>+</b>");
         return `
-            <article class="card card--${escapeHtml(p.slug)} card--proximo" aria-label="${escapeHtml(`${p.titulo}: ${label}, ${dia} de diciembre`)}">
+            <article class="card card--${escapeHtml(p.slug)} card--proximo" aria-label="${escapeHtml(`${p.titulo}: ${label}, ${dia} de diciembre, ${p.horario}`)}">
                 <div class="card__media">
                     <div class="card__status-wrap"><span class="card__status-pill state--pending">Próximamente</span></div>
                     <div class="card__icons" aria-hidden="true">${icons}</div>
@@ -657,16 +657,60 @@ function renderProximos(weekId) {
                 <div class="card__discipline-badge">${escapeHtml(label)}</div>
                 <h3 class="card__title">${escapeHtml(p.titulo)}</h3>
                 <div class="card__coms">
-                    <div class="card__com">${comisionDaysHtml({ dias: [p.dia] })}</div>
+                    <div class="card__com">
+                        <span class="card__com-text">
+                            ${comisionDaysHtml({ dias: [p.dia] })}
+                            ${comisionTimeHtml(p)}
+                        </span>
+                    </div>
                 </div>
             </article>`;
     }).join("") || '<p class="cartelera-msg">La oferta de Flash Labs estará disponible próximamente.</p>';
+}
+
+// Learning lab section: always on the home page, and on the page of its week once it has days.
+function renderLearningLab(weekId) {
+    const section = $("[data-learning-lab]");
+    if (!section) return;
+
+    const { nombre, titulo, descripcion, dias, horario } = LEARNING_LAB;
+    const week = dias.length ? weekOf({ dias }) : null;
+    if (weekId && (!week || week.id !== weekId)) return;
+
+    const diasTexto = dias.map(d => d.replace(/^\S+/, dow => DIAS[dow] || dow)).join(" y ");
+    const schedule = week
+        ? `<div class="learning-lab__when">
+                <span class="sr-only">${escapeHtml(diasTexto)} de diciembre</span>
+                ${comisionDaysHtml({ dias })}
+                ${horario ? comisionTimeHtml({ horario }) : ""}
+            </div>`
+        : "";
+    const link = week && !weekId
+        ? `<a class="btn learning-lab__link" href="${escapeHtml(week.page)}#learning-lab">Ver la semana</a>`
+        : "";
+
+    section.innerHTML = `
+        <div class="learning-lab__card">
+            <div class="learning-lab__text">
+                <p class="learning-lab__kicker">Learning Lab</p>
+                <h2>${escapeHtml(titulo || nombre)}</h2>
+                <p>${escapeHtml(descripcion)}</p>
+            </div>
+            <div class="learning-lab__side">
+                <span class="learning-lab__pill">Próximamente</span>
+                ${schedule}
+                ${link}
+            </div>
+        </div>`;
+    section.hidden = false;
+    if (location.hash === "#learning-lab") section.scrollIntoView();
 }
 
 async function initCartelera() {
     const weekId = document.body.dataset.week;
     initPanel();
     initStatusChecker();
+    renderLearningLab(weekId);
 
     const countsRequest = weekId ? fetchRemoteCounts() : null;
 

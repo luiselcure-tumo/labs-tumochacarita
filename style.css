@@ -728,6 +728,46 @@ a.card__com:focus-visible {
 .card__icons { display: flex; align-items: center; gap: 0.9rem; font-size: 2rem; }
 .card__icons img { width: 72px; height: 72px; object-fit: contain; }
 
+/* Learning lab: one wide banner, unlike the Flash Lab cards */
+.learning-lab { padding-block: 1.5rem; }
+.learning-lab__card {
+    --card-bg: var(--green-dark);
+    --card-border: var(--green-dark);
+    --com-num: var(--green-secondary);
+    --com-num-ink: #16290f;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 3px solid var(--green-secondary);
+    border-radius: var(--radius-card);
+    background: var(--green-dark);
+    color: #ffffff;
+}
+.learning-lab__text { flex: 1 1 20rem; min-width: 0; }
+.learning-lab__text h2 { color: inherit; margin-bottom: 0.6rem; }
+.learning-lab__text > p:last-child { max-width: 34rem; font-size: 1.15rem; }
+.learning-lab__kicker {
+    margin-bottom: 0.5rem;
+    color: var(--green-secondary);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.learning-lab__side { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+.learning-lab__when { display: flex; flex-direction: column; gap: 0.4rem; }
+.learning-lab__pill {
+    padding: 0.5em 1.2em;
+    border-radius: var(--radius);
+    background: var(--green-secondary);
+    color: #16290f;
+    font-weight: 900;
+}
+.learning-lab__link { background: #ffffff; color: var(--green-dark); }
+
 /* Botón inferior blanco sólido estilo píldora TUMO */
 .card__btn {
     margin-top: auto;
@@ -1613,6 +1653,8 @@ html[data-theme="green"] dialog {
 
 @media (max-width: 640px) {
     .nav__links a:not(.nav__week) { display: none; }
+    .nav__links { gap: 1rem; }
+    .nav__links a { font-size: 0.85rem; }
     .hero__actions { width: 100%; }
     .hero__actions .btn { padding-inline: 1em; }
     .cards { grid-template-columns: 1fr; }

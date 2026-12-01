@@ -29,7 +29,7 @@ const EVENT = {
     ],
     faq: [
         ["¿Cuándo y dónde se dictan los Flash Labs?", 
-         "Hay dos semanas, en la sede de TUMO Chacarita, Buenos Aires. El miércoles 9 y el jueves 10 de diciembre de 2026 hay TUMO Land en tu horario habitual y Flash Labs entre las 12 y las 16 h. Del lunes 14 al jueves 17 de diciembre hay Flash Labs a toda hora."],
+         "En la sede de TUMO Chacarita, del 9 al 17 de diciembre."],
         ["¿Quiénes pueden participar?", 
          "Cualquier estudiante activo de TUMO Chacarita. Algunos Flash Labs tienen requisitos: los explicamos más abajo."],
         ["¿Me puedo anotar en más de un Flash Lab?", 
@@ -52,56 +52,56 @@ const DISCIPLINAS = {
     "Dibujo": {
         slug: "dibujo",
         color: "#9D316D",
-        icon: "assets/icons/drawing.png",
+        icon: "assets/icons/drawing.svg",
         art: "drawing",
         label: "Dibujo"
     },
     "Fotografía": {
         slug: "fotografia",
         color: "#0BABBA",
-        icon: "assets/icons/photo.png",
+        icon: "assets/icons/photo.svg",
         art: "photo",
         label: "Fotografía"
     },
     "Cine": {
         slug: "cine",
         color: "#E84E1D",
-        icon: "assets/icons/filmaking.png",
+        icon: "assets/icons/filmaking.svg",
         art: "filmaking",
         label: "Cine"
     },
     "Música": {
         slug: "musica",
         color: "#71236B",
-        icon: "assets/icons/music.png",
+        icon: "assets/icons/music.svg",
         art: "music",
         label: "Música"
     },
     "Videojuegos": {
         slug: "videojuegos",
         color: "#96C121",
-        icon: "assets/icons/videoGames.png",
+        icon: "assets/icons/videoGames.svg",
         art: "videoGames",
         label: "Videojuegos"
     },
     "Modelado 3D": {
         slug: "modelado-3d",
         color: "#787625",
-        icon: "assets/icons/3D.png",
+        icon: "assets/icons/3D.svg",
         art: "3D",
         label: "Modelado 3D"
     },
     "GenAI": {
         slug: "genai",
         color: "#BAA3F0",
-        icon: "assets/icons/gen_AI.png",
+        icon: "assets/icons/gen_AI.svg",
         art: "gen_AI",
         label: "IA Generativa"
     },
     "Programación": {
         slug: "programacion",
         color: "#ACA678",
-        icon: "assets/icons/programming.png",
+        icon: "assets/icons/programming.svg",
         art: "programming",
         label: "Programación"
     },
@@ -109,28 +109,28 @@ const DISCIPLINAS = {
     "GenAI + Programación": {
         slug: "genai-programacion",
         color: "#BAA3F0",
-        icon: "assets/icons/gen_AI.png",
+        icon: "assets/icons/gen_AI.svg",
         art: "gen_AI",
         label: "GenAI + Programación"
     },
     "Modelado 3D + Videojuegos": {
         slug: "3d-videojuegos",
         color: "#787625",
-        icon: "assets/icons/3D.png",
+        icon: "assets/icons/3D.svg",
         art: "3D",
         label: "Modelado 3D + Videojuegos"
     },
     "Dibujo + Fotografía": {
         slug: "dibujo-fotografia",
         color: "#54669B",
-        icon: "assets/icons/drawing.png",
+        icon: "assets/icons/drawing.svg",
         art: "drawing",
         label: "Dibujo + Fotografía"
     },
     "Música + Cine": {
         slug: "musica-cine",
         color: "#71236B",
-        icon: "assets/icons/music.png",
+        icon: "assets/icons/music.svg",
         art: "music",
         label: "Música + Cine"
     }
@@ -224,14 +224,25 @@ const WEEKS = [
     { id: "14-17", page: "semana-14-17.html", days: ["Lun 14", "Mar 15", "Mié 16", "Jue 17"] }
 ];
 
-// Workshops announced without horario or cupo, shown while their week has none loaded in data_de_labs.json.
+// Workshops announced without cupo, shown while their week has none loaded in data_de_labs.json.
 // They are not in the catalog, so nobody can enroll in them.
 const PROXIMOS = [
-    { dia: "Mié 9", disciplinas: ["Dibujo", "Fotografía"], slug: "dibujo-fotografia", titulo: "Photozine" },
-    { dia: "Mié 9", disciplinas: ["GenAI", "Programación"], slug: "genai-programacion", titulo: "Computer vision" },
-    { dia: "Jue 10", disciplinas: ["Cine", "Música"], slug: "musica-cine", titulo: "Cine y música: creá tu diseño sonoro" },
-    { dia: "Jue 10", disciplinas: ["Modelado 3D", "Videojuegos"], slug: "3d-videojuegos", titulo: "Tumo Sims" }
+    { dia: "Mié 9", horario: "12 a 16 h", disciplinas: ["Dibujo", "Fotografía"], slug: "dibujo-fotografia", titulo: "Photozine" },
+    { dia: "Mié 9", horario: "12 a 16 h", disciplinas: ["GenAI", "Programación"], slug: "genai-programacion", titulo: "Computer vision" },
+    { dia: "Jue 10", horario: "12 a 16 h", disciplinas: ["Cine", "Música"], slug: "musica-cine", titulo: "Cine y música: creá tu diseño sonoro" },
+    { dia: "Jue 10", horario: "12 a 16 h", disciplinas: ["Modelado 3D", "Videojuegos"], slug: "3d-videojuegos", titulo: "Tumo Sims" }
 ];
+
+// Announced apart from the Flash Labs: it has no cards, filters or enrollment.
+// titulo, dias (["Mié 9"]) and horario ("12 a 16 h") stay empty until the team confirms them.
+// Once dias is set, the page of that week also shows it.
+const LEARNING_LAB = {
+    nombre: "Ser Otro Mundo",
+    titulo: "",
+    descripcion: "Un learning lab especial dictado por Ser Otro Mundo, de Cris Morena.",
+    dias: [],
+    horario: ""
+};
 
 function weekOf(comision) {
     return WEEKS.find(w => comision.dias.some(d => w.days.includes(d))) || WEEKS[WEEKS.length - 1];
@@ -276,7 +287,7 @@ function processRawLabs(rawList) {
         const discMeta = DISCIPLINAS[item.disciplina] || {
             slug: slugify(item.disciplina),
             color: "#5EB656",
-            icon: "assets/icons/gen_AI.png",
+            icon: "assets/icons/gen_AI.svg",
             art: "gen_AI",
             label: item.disciplina
         };
