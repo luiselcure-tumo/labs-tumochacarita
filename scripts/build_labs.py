@@ -33,8 +33,7 @@ EXPECTED = {
     "del-meme-al-hit": (18, 1, ["music"], [([L, J], "9 a 11 h"), ([L, J], "11 a 13 h"), ([M], "9 a 13 h"), ([X], "9 a 13 h")]),
     "edicion-de-trailers": (14, 1, [], [([L, J], "9 a 11 h"), ([M, J], "16 a 18 h")]),
     "desarrollo-de-proyectos": (14, 1, [], [([M, X], "10 a 12 h"), ([L, X], "17 a 19 h")]),
-    "cine-un-buen-dia": (40, 1, [], [([X], "13 a 15 h")]),
-    "cine-despues-de-un-buen-dia": (40, 1, [], [([X], "15 a 17 h")]),
+    "cine-2x1": (40, 1, [], [([X], "13 a 15 h"), ([X], "15 a 17 h")]),
     "creacion-de-mundos-im-posibles": (18, 1, [], [([L, X], "16 a 18 h"), ([M, J], "17 a 19 h")]),
     "laboratorio-de-inventos": (18, 1, [], [([M], "14 a 16 h"), ([J], "14 a 16 h")]),
     "hackea-al-chatbot": (18, 1, [], [([L], "9 a 11 h"), ([X], "9 a 11 h"), ([L], "14 a 16 h")]),
@@ -118,6 +117,10 @@ def validate(labs):
             encuentros = com.get("encuentros", lab["encuentros"])
             if len(com["dias"]) != encuentros:
                 errors.append(f"{com['id']}: {len(com['dias'])} days but expected {encuentros} encuentros")
+            if com.get("imagen") and not (ROOT / com["imagen"]).is_file():
+                errors.append(f"{com['id']}: image {com['imagen']} not found")
+            if lab.get("comisionesIndependientes") and not com.get("nombre"):
+                errors.append(f"{com['id']}: an independent comision needs a nombre")
             if not com.get("horario"):
                 errors.append(f"{com['id']}: missing horario")
     return errors
@@ -126,10 +129,12 @@ def validate(labs):
 def build_catalog(labs):
     catalog = {}
     for lab in labs:
+        # Independent comisiones are separate activities: a student may enroll in each of them
+        independent = lab.get("comisionesIndependientes")
         for com in lab["comisiones"]:
             catalog[com["id"]] = {
-                "labId": lab["id"],
-                "taller": lab["titulo"],
+                "labId": com["id"] if independent else lab["id"],
+                "taller": f"{lab['titulo']} - {com['nombre']}" if independent else lab["titulo"],
                 "disciplina": lab["disciplina"],
                 "dias": " y ".join(com["dias"]),
                 "semana": week_of(com["dias"]),

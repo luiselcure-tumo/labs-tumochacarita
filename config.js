@@ -262,6 +262,11 @@ function comisionDaysHtml(comision) {
     return `<span class="com-strip" aria-hidden="true">${cells}</span>`;
 }
 
+// Name of the comision, for the ones that have one
+function comisionNameHtml(comision) {
+    return comision.nombre ? `<span class="com-name">${escapeHtml(comision.nombre)}</span>` : "";
+}
+
 // Horario pill plus an optional status note (vacantes or cupo lleno)
 function comisionTimeHtml(comision, note = "") {
     const horario = escapeHtml(comision.horario.replace(/ h$/, " h"));
@@ -289,13 +294,23 @@ function processRawLabs(rawList) {
             art: "gen_AI",
             label: item.disciplina
         };
+        // Independent comisiones are separate activities, as in build_labs.py
+        const independent = Boolean(item.comisionesIndependientes);
         const comisiones = item.comisiones.map(c => ({
             id: c.id,
+            labId: independent ? c.id : item.id,
+            titulo: independent ? `${item.titulo} - ${c.nombre}` : item.titulo,
+            nombre: c.nombre || "",
+            detalle: c.detalle || "",
+            descripcion: c.descripcion || "",
+            imagen: c.imagen || "",
+            // Part of the image that stays visible when it is cropped (CSS object-position)
+            imagenFoco: c.imagenFoco || "center",
             dias: c.dias,
             diasTexto: c.dias.join(" y "),
             horario: c.horario,
             cupo: Number(c.cupo || item.maxParticipantes),
-            label: `${c.dias.join(" y ")} · ${c.horario.replace(/ h$/, " h")}`
+            label: `${c.nombre ? `${c.nombre} · ` : ""}${c.dias.join(" y ")} · ${c.horario.replace(/ h$/, " h")}`
         }));
 
         return {
@@ -305,6 +320,7 @@ function processRawLabs(rawList) {
             disciplina: item.disciplina,
             disciplinaMeta: discMeta,
             descripcion: item.descripcion,
+            independent,
             horasTotales: formatHoras(item.horasTotales),
             minParticipantes: item.minParticipantes,
             maxParticipantes: item.maxParticipantes,

@@ -729,6 +729,29 @@ a.card__com:focus-visible {
     box-shadow: none;
 }
 
+.com-name { font: 900 0.95rem/1.2 var(--font); }
+
+/* Movie posters instead of the animation: they fill the space and meet in the middle */
+.lab-posters {
+    position: absolute;
+    inset: 0;
+    display: flex;
+}
+.lab-posters img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    height: 100%;
+    object-fit: cover;
+    transition: flex-grow 0.35s ease;
+}
+.lab-posters img.is-collapsed { flex-grow: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .lab-posters img { transition: none; }
+}
+.lab-panel.fit-2 .lab-panel__art:has(.lab-posters) { transform: none; }
+.lab-panel.fit-2:has(.lab-posters) { --media-h: 150px; }
+
 /* Learning lab: one wide banner, unlike the Flash Lab cards */
 .learning-lab { padding-block: 1.5rem; }
 .learning-lab__card {
@@ -1750,6 +1773,12 @@ dialog.lab-panel[data-lab-panel].is-overflowing { overflow-y: auto; }
     font-size: 1.02rem;
     line-height: 1.5;
 }
+.intro-item { display: block; }
+.intro-item + .intro-item { margin-top: 0.9rem; }
+.intro-item b,
+.intro-item small { display: block; }
+.intro-item b { font-weight: 900; }
+.intro-item small { margin-bottom: 0.25rem; font-size: 0.85em; font-weight: 700; opacity: 0.85; }
 .lab-panel__more {
     justify-self: start;
     margin-top: calc(var(--gap) * -0.5);

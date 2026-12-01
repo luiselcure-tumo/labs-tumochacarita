@@ -200,9 +200,9 @@ var CATALOGO = {
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
-  "cine-un-buen-dia-1": {
-    "labId": "cine-un-buen-dia",
-    "taller": "2x1 miércoles de cine: Un Buen Día",
+  "cine-2x1-despues-de-un-buen-dia": {
+    "labId": "cine-2x1-despues-de-un-buen-dia",
+    "taller": "2x1: Miércoles de Cine - Después de Un Buen Día",
     "disciplina": "Cine",
     "dias": "Mié 16",
     "semana": "14-17",
@@ -211,9 +211,9 @@ var CATALOGO = {
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
-  "cine-despues-de-un-buen-dia-1": {
-    "labId": "cine-despues-de-un-buen-dia",
-    "taller": "2x1 miércoles de cine: Después de Un Buen Día",
+  "cine-2x1-todo-el-ano-es-navidad": {
+    "labId": "cine-2x1-todo-el-ano-es-navidad",
+    "taller": "2x1: Miércoles de Cine - Todo el año es Navidad",
     "disciplina": "Cine",
     "dias": "Mié 16",
     "semana": "14-17",

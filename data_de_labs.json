@@ -262,8 +262,8 @@
     ]
   },
   {
-    "id": "cine-un-buen-dia",
-    "titulo": "2x1 miércoles de cine: Un Buen Día",
+    "id": "cine-2x1",
+    "titulo": "2x1: Miércoles de Cine",
     "disciplina": "Cine",
     "descripcion": "",
     "encuentros": 1,
@@ -274,32 +274,27 @@
       "texto": "Sin requisitos previos",
       "workshops": []
     },
+    "comisionesIndependientes": true,
     "comisiones": [
       {
-        "id": "cine-un-buen-dia-1",
+        "id": "cine-2x1-despues-de-un-buen-dia",
+        "nombre": "Después de Un Buen Día",
+        "detalle": "2024 · 85 minutos · Documental argentino de humor",
+        "descripcion": "Hay un lugar común que dice que cuando un artista concluye una obra, ya no le pertenece. Que empieza a tener vida propia, a ser parte del mundo, y que recién en ese momento encuentra su verdadero significado. Ésta es la historia de una exitosa familia de artistas y de una improbable familia ensamblada, contada a través de lo que para algunos es la peor película argentina de la historia y para otros, objeto de devoción. Nominado al Martín Fierro de Cine.",
+        "imagen": "assets/cine/despues-de-un-buen-dia.webp",
+        "imagenFoco": "50% 14%",
         "dias": [
           "Mié 16"
         ],
         "horario": "13 a 15 h"
-      }
-    ]
-  },
-  {
-    "id": "cine-despues-de-un-buen-dia",
-    "titulo": "2x1 miércoles de cine: Después de Un Buen Día",
-    "disciplina": "Cine",
-    "descripcion": "",
-    "encuentros": 1,
-    "horasTotales": 2,
-    "minParticipantes": 1,
-    "maxParticipantes": 40,
-    "requisito": {
-      "texto": "Sin requisitos previos",
-      "workshops": []
-    },
-    "comisiones": [
+      },
       {
-        "id": "cine-despues-de-un-buen-dia-1",
+        "id": "cine-2x1-todo-el-ano-es-navidad",
+        "nombre": "Todo el año es Navidad",
+        "detalle": "2018 · 77 minutos · Documental argentino de humor",
+        "descripcion": "Hay muchas películas sobre navidad. Muchísimas, demasiadas quizás. Pero ésta no es una película sobre la navidad. Esta es una película sobre la construcción de la ficción, sobre los protagonistas de la farsa, sobre los explotados del sistema, sobre los mercenarios de la actuación. Una película sobre seres angelicales.",
+        "imagen": "assets/cine/todo-el-ano-es-navidad.webp",
+        "imagenFoco": "50% 16%",
         "dias": [
           "Mié 16"
         ],

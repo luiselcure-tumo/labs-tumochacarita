@@ -242,3 +242,13 @@ test("should count rows with an unknown comision in both weeks", () => {
   assert.equal(post({ ...base, dni: "40777777", comisionId: "photozine-1" }).status, "limite_alcanzado");
   assert.equal(post({ ...base, dni: "40777777", comisionId: LETTERING }).status, "limite_alcanzado");
 });
+
+test("should allow both movies of the 2x1, each using one of the two places of the week", () => {
+  const { post, sheet } = setup();
+  const enroll = (comisionId) => post({ ...base, dni: "40777777", comisionId }).status;
+  assert.equal(enroll("cine-2x1-despues-de-un-buen-dia"), "ok");
+  assert.equal(enroll("cine-2x1-despues-de-un-buen-dia"), "ya_inscripto");
+  assert.equal(enroll("cine-2x1-todo-el-ano-es-navidad"), "ok");
+  assert.equal(sheet.rows[2][4], "2x1: Miércoles de Cine - Todo el año es Navidad");
+  assert.equal(enroll(LETTERING), "limite_alcanzado");
+});

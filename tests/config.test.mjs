@@ -6,14 +6,19 @@ import vm from "node:vm";
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
 const DNI = "40111111";
 
-// Local enrollments of one student that count for the week of the given comision
-function countFor(comisionId, saved) {
+function load(saved) {
   const items = saved.map((s) => ({ dni: DNI, ...s }));
   const ctx = { window: {}, localStorage: { getItem: () => JSON.stringify(items), setItem() {} } };
   vm.createContext(ctx);
   vm.runInContext(read("config.js"), ctx);
   vm.runInContext(read("data_de_labs.js"), ctx);
   const labs = ctx.processRawLabs(ctx.window.RAW_DATA_DE_LABS);
+  return { ctx, labs };
+}
+
+// Local enrollments of one student that count for the week of the given comision
+function countFor(comisionId, saved) {
+  const { ctx, labs } = load(saved);
   const comision = labs.flatMap((l) => l.comisiones).find((c) => c.id === comisionId);
   return ctx.getInscripcionesCountByDNI(DNI, comision, labs);
 }
@@ -34,4 +39,20 @@ test("should count a local enrollment with an unknown comision in both weeks, wi
 
 test("should ignore local enrollments of another DNI", () => {
   assert.equal(countFor("photozine-1", [{ ...W9[0], dni: "40999999" }]), 0);
+});
+
+test("should tell the movies of the 2x1 apart when checking a repeated local enrollment", () => {
+  const id = "cine-2x1-despues-de-un-buen-dia";
+  const { ctx, labs } = load([{ comisionId: id, labId: id }]);
+  const [first, second] = labs.find((l) => l.id === "cine-2x1").comisiones;
+  assert.equal(ctx.isAlreadyInscripto(DNI, first.labId), true);
+  assert.equal(ctx.isAlreadyInscripto(DNI, second.labId), false);
+  assert.equal(countFor(second.id, [{ comisionId: id }]), 1);
+});
+
+test("should share the lab id between the comisiones of any other lab", () => {
+  const { labs } = load([]);
+  for (const lab of labs.filter((l) => l.id !== "cine-2x1")) {
+    for (const c of lab.comisiones) assert.equal(c.labId, lab.id);
+  }
 });

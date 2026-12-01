@@ -101,9 +101,9 @@ function resolveComision(lab, requestedId) {
 
 function fillChosenDetails() {
     const lab = selectedLab;
-    document.title = `${lab.titulo} · Solicitar vacante · TUMO Chacarita`;
+    document.title = `${selectedComision.titulo} · Solicitar vacante · TUMO Chacarita`;
     form.classList.add(`card--${lab.disciplinaMeta.slug}`);
-    $("[data-chosen-name]").textContent = lab.titulo;
+    $("[data-chosen-name]").textContent = selectedComision.titulo;
     const meta = lab.disciplinaMeta;
     const icon = meta.icon ? `<img src="${escapeHtml(meta.icon)}" alt="" aria-hidden="true">` : "";
     $("[data-chosen-badge]").innerHTML = `${icon}<span>${escapeHtml(meta.label || lab.disciplina)}</span>`;
@@ -155,12 +155,13 @@ function updateComisionDisplay() {
         <div class="card__com card__com--${i % 4}">
             <span class="card__com-num">${i + 1}</span>
             <span class="card__com-text">
+                ${comisionNameHtml(selectedComision)}
                 ${comisionDaysHtml(selectedComision)}
                 ${comisionTimeHtml(selectedComision)}
             </span>
         </div>`;
     $("[data-confirm-text]").textContent =
-        `Confirmo que quiero solicitar una vacante en ${selectedLab.titulo} y que puedo asistir ${selectedComision.dias.length > 1 ? "a todos los encuentros" : "al encuentro"}: ${selectedComision.label}.`;
+        `Confirmo que quiero solicitar una vacante en ${selectedComision.titulo} y que puedo asistir ${selectedComision.dias.length > 1 ? "a todos los encuentros" : "al encuentro"}: ${selectedComision.label}.`;
 }
 
 function setHint(fieldName, text, isError = false) {
@@ -251,7 +252,7 @@ form.addEventListener("submit", async (e) => {
         form.dni.focus();
         return;
     }
-    if (isAlreadyInscripto(dni, selectedLab.id)) {
+    if (isAlreadyInscripto(dni, selectedComision.labId)) {
         setHint("dni", "Ya tenés una inscripción registrada en este Flash Lab.", true);
         form.dni.focus();
         return;
@@ -273,10 +274,10 @@ form.addEventListener("submit", async (e) => {
         }
     }
 
-    saveLocalInscripcion({ ...payload, labId: selectedLab.id, taller: selectedLab.titulo,
+    saveLocalInscripcion({ ...payload, labId: selectedComision.labId, taller: selectedComision.titulo,
         dias: selectedComision.diasTexto, horario: selectedComision.horario });
 
-    $("[data-done-taller]").textContent = selectedLab.titulo;
+    $("[data-done-taller]").textContent = selectedComision.titulo;
     $("[data-done-nombre]").textContent = nombre;
     $("[data-done-dni]").textContent = dni;
     $("[data-done-correo]").textContent = correo;

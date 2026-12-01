@@ -36,8 +36,6 @@ const ANIM_BY_LAB = {
     "taller-de-lettering": 26,
     "movimiento-infinito": 29,
     "museo-interactivo": 32,
-    "cine-un-buen-dia": 33,
-    "cine-despues-de-un-buen-dia": 33,
     "autorretrato-collage": 21,
     "photozine": 21,
     "computer-vision": 31,
@@ -45,7 +43,17 @@ const ANIM_BY_LAB = {
     "tumo-sims": 15
 };
 
+// Posters of the comisiones that have one, instead of the animation
+function labPostersHtml(posters) {
+    const images = posters.map(c =>
+        `<img src="${escapeHtml(c.imagen)}" alt="Afiche de ${escapeHtml(c.nombre)}" data-poster="${escapeHtml(c.id)}"
+            style="object-position: ${escapeHtml(c.imagenFoco)}" loading="lazy" decoding="async">`).join("");
+    return `<div class="lab-posters">${images}</div>`;
+}
+
 function getLabAnimation(lab) {
+    const posters = lab.comisiones.filter(c => c.imagen);
+    if (posters.length) return labPostersHtml(posters);
     return getWorkshopAnimation((ANIM_BY_LAB[lab.id] || 1) - 1);
 }
 
@@ -287,6 +295,7 @@ function comisionButtonsHtml(lab, { showVacantes = false, selectable = false, se
         const inner = `
             <span class="card__com-num">${i + 1}</span>
             <span class="card__com-text">
+                ${comisionNameHtml(c)}
                 ${comisionDaysHtml(c)}
                 ${comisionTimeHtml(c, note)}
             </span>`;
@@ -425,18 +434,37 @@ function animatePanel(panel, card, direction) {
     return Promise.race([done, cap]).then(() => animations);
 }
 
+// Description of the lab, followed by the one of each comision that has its own
+function labIntroHtml(lab) {
+    const own = lab.comisiones.filter(c => c.descripcion).map(c => `
+        <span class="intro-item">
+            <b>${escapeHtml(c.horario.split(" ")[0])} h · ${escapeHtml(c.nombre)}</b>
+            <small>${escapeHtml(c.detalle)}</small>
+            ${escapeHtml(c.descripcion)}
+        </span>`).join("");
+    return escapeHtml(lab.descripcion) + own;
+}
+
 function fillPanel(lab) {
     const panel = $("[data-lab-panel]");
     const disponible = isLabAvailable(lab, remoteCounts);
 
     panel.className = `lab-panel card--${lab.disciplinaMeta.slug}${!countsPending && !disponible ? " is-closed" : ""}`;
     $("[data-lab-status]").innerHTML = statusPillHtml(lab);
-    $("[data-lab-media]").innerHTML = getLabAnimation(lab);
+    // Same markup on a refresh: keep it, so the posters do not restart
+    const media = $("[data-lab-media]");
+    if (media.dataset.lab !== lab.id) {
+        media.dataset.lab = lab.id;
+        media.innerHTML = getLabAnimation(lab);
+    }
     $("[data-lab-badge]").innerHTML = disciplineBadgeHtml(lab);
     $("[data-lab-title]").textContent = lab.titulo;
-    $("[data-lab-kicker]").textContent = `${encuentrosTexto(lab.comisiones)} · ${lab.horasTotales}`;
-    $("[data-lab-intro]").textContent = lab.descripcion;
-    $("[data-lab-intro]").hidden = !lab.descripcion;
+    $("[data-lab-kicker]").textContent = lab.independent
+        ? `Doble función · ${lab.horasTotales} cada una`
+        : `${encuentrosTexto(lab.comisiones)} · ${lab.horasTotales}`;
+    const intro = labIntroHtml(lab);
+    $("[data-lab-intro]").innerHTML = intro;
+    $("[data-lab-intro]").hidden = !intro;
     const available = lab.comisiones.filter(c => countsPending || isComisionAvailable(c, remoteCounts));
     if (!available.some(c => c.id === panelComisionId)) panelComisionId = null;
     if (!panelComisionId && lab.comisiones.length === 1 && available.length === 1) panelComisionId = available[0].id;
@@ -450,7 +478,15 @@ function fillPanel(lab) {
     updatePanelSignup(lab);
 }
 
+// The poster of the chosen comision takes the whole space
+function updatePanelPosters() {
+    const posters = [...$$("[data-lab-media] [data-poster]")];
+    const chosen = posters.find(img => img.dataset.poster === panelComisionId);
+    posters.forEach(img => img.classList.toggle("is-collapsed", Boolean(chosen) && img !== chosen));
+}
+
 function updatePanelSignup(lab) {
+    updatePanelPosters();
     const cta = $("[data-lab-signup]");
     const disponible = countsPending || isLabAvailable(lab, remoteCounts);
     let text = "Inscribite";
@@ -495,7 +531,9 @@ function fitPanel(panel) {
 function applyFitLevels(panel) {
     panel.classList.remove(...FIT_LEVELS, "is-overflowing");
     const fits = () => panel.scrollHeight <= panel.clientHeight + 1;
-    for (const level of FIT_LEVELS) {
+    // From fit-3 on the media is hidden; posters stay and the panel scrolls instead
+    const levels = $(".lab-posters", panel) ? FIT_LEVELS.slice(0, 2) : FIT_LEVELS;
+    for (const level of levels) {
         if (fits()) return;
         panel.classList.add(level);
     }
