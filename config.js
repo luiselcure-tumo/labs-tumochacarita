@@ -17,10 +17,10 @@ const EVENT = {
     price: "Gratuito",
     contact: "familias.chacarita@tumo.ar",
     emailDomain: "@tumo.world",
-    maxInscripcionesPorSemana: 2,
+    maxInscripcionesPorEstudiante: 2,
     rules: [
         "Exclusivo para estudiantes de TUMO Chacarita.",
-        "Cada estudiante puede inscribirse en hasta dos (2) Flash Labs distintos por semana.",
+        "Cada estudiante puede inscribirse en hasta dos (2) Flash Labs distintos en total, entre las dos semanas.",
         "Algunos Flash Labs piden tener completado el nivel I de un workshop.",
         "Se requiere completar Nombre y apellido, DNI y correo electrónico de TUMO (@tumo.world o @tumo.ar).",
         "Cada taller tiene un cupo limitado (Participantes Máximos). Una vez alcanzado, se marca como 'No disponible'.",
@@ -33,7 +33,7 @@ const EVENT = {
         ["¿Quiénes pueden participar?", 
          "Cualquier estudiante activo de TUMO Chacarita. Algunos Flash Labs tienen requisitos: los explicamos más abajo."],
         ["¿Me puedo anotar en más de un Flash Lab?", 
-         "Sí, podés inscribirte en hasta dos (2) Flash Labs distintos por semana, siempre que no repitas el mismo taller."],
+         "Sí, podés inscribirte en hasta dos (2) Flash Labs distintos en total, entre las dos semanas, siempre que no repitas el mismo taller."],
         ["¿Qué datos me piden para inscribirme?", 
          "Tu nombre y apellido, DNI y tu correo electrónico de TUMO (@tumo.world o @tumo.ar)."],
         ["¿Qué pasa si un taller dice 'No disponible'?", 
@@ -208,16 +208,9 @@ function getLabVacantes(lab, remoteCounts = null) {
 }
 
 // Local pre-checks only; the Apps Script enforces these rules.
-// Enrollments in the comision's week; a record whose comision is no longer in labs counts in every week.
-function getInscripcionesCountByDNI(dni, comision, labs) {
+function getInscripcionesCountByDNI(dni) {
     const cleanedDNI = cleanDoc(dni);
-    const week = weekOf(comision);
-    const byId = new Map(labs.flatMap(l => l.comisiones).map(c => [c.id, c]));
-    return getLocalInscripciones().filter(item => {
-        if (cleanDoc(item.dni) !== cleanedDNI) return false;
-        const known = byId.get(item.comisionId);
-        return !known || weekOf(known) === week;
-    }).length;
+    return getLocalInscripciones().filter(item => cleanDoc(item.dni) === cleanedDNI).length;
 }
 
 function isAlreadyInscripto(dni, labId) {

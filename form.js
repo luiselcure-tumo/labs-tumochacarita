@@ -246,9 +246,9 @@ form.addEventListener("submit", async (e) => {
         return;
     }
 
-    const maxPerStudent = EVENT.maxInscripcionesPorSemana;
-    if (getInscripcionesCountByDNI(dni, selectedComision, allLabs) >= maxPerStudent) {
-        setHint("dni", `Desde este dispositivo ya registraste ${maxPerStudent} Flash Labs de esa semana con este DNI. El máximo es ${maxPerStudent} por semana.`, true);
+    const maxPerStudent = EVENT.maxInscripcionesPorEstudiante;
+    if (getInscripcionesCountByDNI(dni) >= maxPerStudent) {
+        setHint("dni", `Desde este dispositivo ya registraste ${maxPerStudent} Flash Labs con este DNI. El máximo es ${maxPerStudent} en total, entre las dos semanas.`, true);
         form.dni.focus();
         return;
     }

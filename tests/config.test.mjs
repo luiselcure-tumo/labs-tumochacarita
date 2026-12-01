@@ -16,29 +16,24 @@ function load(saved) {
   return { ctx, labs };
 }
 
-// Local enrollments of one student that count for the week of the given comision
-function countFor(comisionId, saved) {
-  const { ctx, labs } = load(saved);
-  const comision = labs.flatMap((l) => l.comisiones).find((c) => c.id === comisionId);
-  return ctx.getInscripcionesCountByDNI(DNI, comision, labs);
+function countFor(saved) {
+  return load(saved).ctx.getInscripcionesCountByDNI(DNI);
 }
 
 const W9 = [{ comisionId: "photozine-1", dias: "Mié 9" }, { comisionId: "tumo-sims-1", dias: "Jue 10" }];
 const W14 = [{ comisionId: "taller-de-lettering-1", dias: "Mar 15 y Mié 16" }];
 
-test("should count local enrollments only in their own week", () => {
-  assert.equal(countFor("computer-vision-1", [...W9, ...W14]), 2);
-  assert.equal(countFor("hackathon-ia-1", [...W9, ...W14]), 1);
+test("should count the local enrollments of both weeks", () => {
+  assert.equal(countFor([...W9, ...W14]), 3);
+  assert.equal(countFor([W9[0], ...W14]), 2);
 });
 
-test("should count a local enrollment with an unknown comision in both weeks, with or without days", () => {
-  const old = [{ comisionId: "macrofotografia-1", dias: "Mié 16" }, { comisionId: "viejo-1" }];
-  assert.equal(countFor("computer-vision-1", old), 2);
-  assert.equal(countFor("hackathon-ia-1", old), 2);
+test("should count a local enrollment with an unknown comision", () => {
+  assert.equal(countFor([{ comisionId: "macrofotografia-1", dias: "Mié 16" }, { comisionId: "viejo-1" }]), 2);
 });
 
 test("should ignore local enrollments of another DNI", () => {
-  assert.equal(countFor("photozine-1", [{ ...W9[0], dni: "40999999" }]), 0);
+  assert.equal(countFor([{ ...W9[0], dni: "40999999" }]), 0);
 });
 
 test("should tell the movies of the 2x1 apart when checking a repeated local enrollment", () => {
@@ -47,7 +42,7 @@ test("should tell the movies of the 2x1 apart when checking a repeated local enr
   const [first, second] = labs.find((l) => l.id === "cine-2x1").comisiones;
   assert.equal(ctx.isAlreadyInscripto(DNI, first.labId), true);
   assert.equal(ctx.isAlreadyInscripto(DNI, second.labId), false);
-  assert.equal(countFor(second.id, [{ comisionId: id }]), 1);
+  assert.equal(countFor([{ comisionId: id }]), 1);
 });
 
 test("should share the lab id between the comisiones of any other lab", () => {

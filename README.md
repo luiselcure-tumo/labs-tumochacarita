@@ -29,7 +29,7 @@ TUMO Chacarita ofrece talleres cortos e intensivos (Flash Labs) de tecnología y
 - Explorar la **cartelera de talleres** con filtros por disciplina.
 - Ver detalles de cada taller en un modal nativo (`<dialog>`).
 - Consultar **disponibilidad de cupos** en tiempo real (almacenamiento local o Google Sheets).
-- Inscribirse en hasta **dos (2) talleres distintos por semana** por estudiante.
+- Inscribirse en hasta **dos (2) talleres distintos en total** por estudiante.
 - Consultar el estado de una inscripción por DNI desde la sección de Preguntas Frecuentes.
 - Alternar entre **tema claro y tema verde Chacarita** con animación de transición.
 
@@ -164,7 +164,7 @@ webLabs_2026/
    - Casilla de reconfirmación de horario (obligatoria).
 5. Al enviar:
    - Se valida disponibilidad de cupos en tiempo real.
-   - Se valida límite de 2 inscripciones por DNI y por semana.
+   - Se valida límite de 2 inscripciones por DNI en total.
    - Se valida que no exista duplicado del mismo taller+horario+DNI.
    - Si hay `GOOGLE_SCRIPT_URL`, se envía `POST` a Google Apps Script.
    - Se guarda en `localStorage` como respaldo/local.
@@ -242,7 +242,7 @@ No se requiere build step ni variables de entorno excepto `GOOGLE_SCRIPT_URL` (o
 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| `POST` | `/exec` | `{nombre, dni, correo, comisionId}`: valida padrón, requisito, cupo y límite de 2 labs por semana; guarda la fila |
+| `POST` | `/exec` | `{nombre, dni, correo, comisionId}`: valida padrón, requisito, cupo y límite de 2 labs por estudiante; guarda la fila |
 | `POST` | `/exec` | `{accion: "consulta", dni, correo}`: lista las inscripciones si DNI y correo coinciden |
 | `GET` | `/exec` | Retorna conteos de inscriptos por `comisionId` |
 
@@ -283,7 +283,7 @@ Estados posibles: `ok`, `error`, `busy`, `padron_no_disponible`, `dni_no_encontr
 | Correo TUMO | Formato válido + dominio `@tumo.world` o `@tumo.ar` | "El correo debe ser de TUMO (@tumo.world o @tumo.ar)." |
 | Reconfirmación de horario | Checkbox obligatorio | "Debés marcar la casilla de confirmación para continuar." |
 | Disponibilidad de cupos | Conteo en tiempo real vs `maxParticipantes` | "Lo sentimos, este taller acaba de completar sus cupos máximos..." |
-| Límite por estudiante | Máximo 2 inscripciones por DNI y por semana | "Ya alcanzaste el límite de 2 Flash Labs en esa semana." |
+| Límite por estudiante | Máximo 2 inscripciones por DNI en total | "Ya alcanzaste el límite de 2 Flash Labs en total." |
 | Duplicado taller+horario+DNI | Búsqueda en localStorage / Sheets | "Ya tenés una inscripción registrada para este mismo Flash Lab y horario." |
 
 ---
