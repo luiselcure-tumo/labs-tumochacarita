@@ -228,9 +228,9 @@ const WEEKS = [
 // titulo, dias (["Mié 9"]) and horario ("12 a 16 h") stay empty until the team confirms them.
 // Once dias is set, the page of that week also shows it.
 const LEARNING_LAB = {
-    nombre: "Escuela de Arte Otro Mundo",
+    nombre: "Espacio de aprendizaje Otro Mundo by Cris Morena",
     titulo: "",
-    descripcion: "Un learning lab especial dictado por la escuela de Cris Morena.",
+    descripcion: "Un learning lab especial dictado por guías del espacio creativo de aprendizaje.",
     dias: [],
     horario: ""
 };
