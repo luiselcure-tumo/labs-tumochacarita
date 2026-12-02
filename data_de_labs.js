@@ -472,10 +472,10 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "texturizado-de-objetos-3",
         "dias": [
-          "Lun 14",
-          "Mié 16"
+          "Mar 15",
+          "Jue 17"
         ],
-        "horario": "16 a 18 h"
+        "horario": "15 a 17 h"
       },
       {
         "id": "texturizado-de-objetos-4",
