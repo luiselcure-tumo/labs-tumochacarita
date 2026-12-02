@@ -791,7 +791,7 @@ window.RAW_DATA_DE_LABS = [
     "encuentros": 1,
     "horasTotales": 4,
     "minParticipantes": 1,
-    "maxParticipantes": 32,
+    "maxParticipantes": 36,
     "requisito": {
       "texto": "Sin requisitos previos",
       "workshops": []
@@ -837,7 +837,7 @@ window.RAW_DATA_DE_LABS = [
     "encuentros": 1,
     "horasTotales": 4,
     "minParticipantes": 1,
-    "maxParticipantes": 32,
+    "maxParticipantes": 36,
     "requisito": {
       "texto": "Sin requisitos previos",
       "workshops": []
