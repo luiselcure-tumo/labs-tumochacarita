@@ -5,7 +5,7 @@
 
 // URL de la Aplicación Web de Google Apps Script (implementada según appScript.js)
 // Si está vacía o se prueba localmente, el sistema opera con data_de_labs.json y almacenamiento local
-const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbx85v0X1I52CpS0KDxIrcVmaPNK8t2IbBT6FI9pC6xcbPqdjUUkYQw1d-_E8d_QJFYPzw/exec"; 
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx85v0X1I52CpS0KDxIrcVmaPNK8t2IbBT6FI9pC6xcbPqdjUUkYQw1d-_E8d_QJFYPzw/exec"; 
 
 const EVENT = {
     name: "Flash Labs Diciembre 2026",
