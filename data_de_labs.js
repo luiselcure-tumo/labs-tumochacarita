@@ -456,7 +456,7 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "texturizado-de-objetos-1",
         "dias": [
-          "Lun 14",
+          "Mar 15",
           "Jue 17"
         ],
         "horario": "9 a 11 h"
@@ -465,7 +465,7 @@ window.RAW_DATA_DE_LABS = [
         "id": "texturizado-de-objetos-2",
         "dias": [
           "Mar 15",
-          "Mié 16"
+          "Jue 17"
         ],
         "horario": "11 a 13 h"
       },
@@ -632,8 +632,8 @@ window.RAW_DATA_DE_LABS = [
     "titulo": "Ilustradores de portadas: taller de ilustración editorial para libros",
     "disciplina": "Dibujo",
     "descripcion": "Diseñamos e ilustramos la portada de un libro, desde la idea hasta la pieza final.",
-    "encuentros": 1,
-    "horasTotales": 3,
+    "encuentros": 3,
+    "horasTotales": 9,
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
@@ -646,7 +646,9 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "ilustradores-de-portadas-1",
         "dias": [
-          "Lun 14"
+          "Lun 14",
+          "Mar 15",
+          "Jue 17"
         ],
         "horario": "9 a 12 h"
       }
@@ -657,8 +659,8 @@ window.RAW_DATA_DE_LABS = [
     "titulo": "Taller de lettering",
     "disciplina": "Dibujo",
     "descripcion": "Aprendemos a diseñar una pieza de lettering desde cero.",
-    "encuentros": 2,
-    "horasTotales": 6,
+    "encuentros": 1,
+    "horasTotales": 3,
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
@@ -669,7 +671,7 @@ window.RAW_DATA_DE_LABS = [
       {
         "id": "taller-de-lettering-1",
         "dias": [
-          "Mar 15",
+          
           "Mié 16"
         ],
         "horario": "9 a 12 h"
@@ -766,7 +768,7 @@ window.RAW_DATA_DE_LABS = [
     "encuentros": 1,
     "horasTotales": 4,
     "minParticipantes": 1,
-    "maxParticipantes": 18,
+    "maxParticipantes": 32,
     "requisito": {
       "texto": "Sin requisitos previos",
       "workshops": []
@@ -789,7 +791,7 @@ window.RAW_DATA_DE_LABS = [
     "encuentros": 1,
     "horasTotales": 4,
     "minParticipantes": 1,
-    "maxParticipantes": 18,
+    "maxParticipantes": 32,
     "requisito": {
       "texto": "Sin requisitos previos",
       "workshops": []
@@ -812,7 +814,7 @@ window.RAW_DATA_DE_LABS = [
     "encuentros": 1,
     "horasTotales": 4,
     "minParticipantes": 1,
-    "maxParticipantes": 18,
+    "maxParticipantes": 36,
     "requisito": {
       "texto": "Sin requisitos previos",
       "workshops": []
@@ -835,7 +837,7 @@ window.RAW_DATA_DE_LABS = [
     "encuentros": 1,
     "horasTotales": 4,
     "minParticipantes": 1,
-    "maxParticipantes": 18,
+    "maxParticipantes": 32,
     "requisito": {
       "texto": "Sin requisitos previos",
       "workshops": []
