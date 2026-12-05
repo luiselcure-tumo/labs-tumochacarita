@@ -459,6 +459,136 @@ h3 { font-size: 1.25rem; font-weight: 800; }
 }
 .state--no-disponible::before { background: #888888; }
 
+/* ---------- Inscripciones Cerradas (Letrero) ---------- */
+.inscriptions-out {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    background: #ffffff;
+    color: #c62828;
+    border: 3px solid #c62828;
+    font: 900 1.1rem var(--font);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: 
+        0 6px 20px rgba(198, 40, 40, 0.25),
+        inset 0 -4px 12px rgba(198, 40, 40, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+.inscriptions-out::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            rgba(198, 40, 40, 0.06),
+            rgba(198, 40, 40, 0.06) 4px,
+            transparent 4px,
+            transparent 8px
+        );
+    pointer-events: none;
+}
+.inscriptions-out::after {
+    content: "✕";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #c62828;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.inscriptions-out--large {
+    padding: 1.5rem 3rem;
+    font-size: 1.5rem;
+    border-width: 4px;
+}
+.inscriptions-out--large::after {
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+}
+.inscriptions-out--banner {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1.5rem 2.5rem;
+    border-radius: 20px;
+    border-width: 4px;
+    background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+    box-shadow: 
+        0 12px 40px rgba(198, 40, 40, 0.3),
+        inset 0 -6px 16px rgba(198, 40, 40, 0.1);
+}
+.inscriptions-out--banner::before {
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            rgba(198, 40, 40, 0.08),
+            rgba(198, 40, 40, 0.08) 6px,
+            transparent 6px,
+            transparent 12px
+        );
+}
+.inscriptions-out--banner::after {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+}
+
+/* Green theme variant */
+html[data-theme="green"] .inscriptions-out {
+    background: #1a3017;
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+    box-shadow: 
+        0 6px 20px rgba(255, 107, 107, 0.3),
+        inset 0 -4px 12px rgba(255, 107, 107, 0.15);
+}
+html[data-theme="green"] .inscriptions-out::before {
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 107, 107, 0.08),
+            rgba(255, 107, 107, 0.08) 4px,
+            transparent 4px,
+            transparent 8px
+        );
+}
+html[data-theme="green"] .inscriptions-out::after {
+    background: #ff6b6b;
+}
+html[data-theme="green"] .inscriptions-out--banner {
+    background: linear-gradient(135deg, #1a3017 0%, #1f391c 100%);
+    box-shadow: 
+        0 12px 40px rgba(255, 107, 107, 0.35),
+        inset 0 -6px 16px rgba(255, 107, 107, 0.15);
+}
+html[data-theme="green"] .inscriptions-out--banner::before {
+    background: 
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 107, 107, 0.1),
+            rgba(255, 107, 107, 0.1) 6px,
+            transparent 6px,
+            transparent 12px
+        );
+}
+
 
 /* ==========================================================
    CARDS DE LA CARTELERA (Fondo de disciplina + Borde contrastante)
