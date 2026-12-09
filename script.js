@@ -12,6 +12,7 @@ let activeFilter = "todas";
 let remoteCounts = null;
 let countsPending = Boolean(GOOGLE_SCRIPT_URL);
 let openPanelId = null;
+let currentWeekId = null;
 
 // Animation number (1-33, matches .anim-lab--N in style.css) for each lab id
 const ANIM_BY_LAB = {
@@ -313,7 +314,10 @@ function comisionButtonsHtml(lab, { showVacantes = false, selectable = false, se
 
 function statusPillHtml(lab) {
     if (countsPending) return `<span class="card__status-pill state--pending">● Consultando cupos</span>`;
-    return isLabAvailable(lab, remoteCounts)
+    // Fuerza "No disponible" para la semana 9-10
+    const forceClosed = currentWeekId === "9-10";
+    const disponible = forceClosed ? false : isLabAvailable(lab, remoteCounts);
+    return disponible
         ? `<span class="card__status-pill">● Disponible</span>`
         : `<span class="card__status-pill state--no-disponible">● No disponible</span>`;
 }
@@ -341,8 +345,10 @@ function renderCards() {
     }
 
     wrap.innerHTML = filtered.map(lab => {
-        const disponible = isLabAvailable(lab, remoteCounts);
         const meta = lab.disciplinaMeta;
+        // Fuerza "No disponible" para la semana 9-10
+        const forceClosed = currentWeekId === "9-10";
+        const disponible = forceClosed ? false : isLabAvailable(lab, remoteCounts);
 
         // The form re-checks availability, so the link stays enabled while counts load
         const signupBtn = (countsPending || disponible)
@@ -749,6 +755,7 @@ function renderLearningLab(weekId) {
 
 async function initCartelera() {
     const weekId = document.body.dataset.week;
+    currentWeekId = weekId;
     initPanel();
     initStatusChecker();
     renderLearningLab(weekId);
