@@ -11,7 +11,7 @@ var PADRON_SHEET_ALUMNOS = "BACK";
 var PADRON_ESTADOS_ACTIVOS = ["aceptada"];
 var PADRON_CACHE_KEY = "padron_v3";
 var PADRON_CACHE_SECONDS = 600;
-var MAX_LABS_POR_ESTUDIANTE = 2;
+var MAX_LABS_POR_ESTUDIANTE = 6;
 var DOMINIOS_CORREO = ["tumo.world", "tumo.ar"];
 
 var COL = { fecha: 0, nombre: 1, dni: 2, correo: 3, taller: 4, dias: 5, horario: 6, disciplina: 7, comision: 8 };
