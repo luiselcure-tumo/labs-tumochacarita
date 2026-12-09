@@ -17,7 +17,7 @@ const EVENT = {
     price: "Gratuito",
     contact: "familias.chacarita@tumo.ar",
     emailDomain: "@tumo.world",
-    maxInscripcionesPorEstudiante: 2,
+    maxInscripcionesPorEstudiante: 6,
     rules: [
         "Exclusivo para estudiantes de TUMO Chacarita.",
         "Cada estudiante puede inscribirse en hasta dos (2) Flash Labs distintos en total, entre las dos semanas.",
@@ -33,7 +33,7 @@ const EVENT = {
         ["¿Quiénes pueden participar?", 
          "Cualquier estudiante activo de TUMO Chacarita. Algunos Flash Labs tienen requisitos: los explicamos más abajo."],
         ["¿Me puedo anotar en más de un Flash Lab?", 
-         "Sí, podés inscribirte en hasta dos (2) Flash Labs distintos en total, entre las dos semanas, siempre que no repitas el mismo taller."],
+         "Sí, podés inscribirte en hasta seis (6) Flash Labs distintos en total, entre las dos semanas, siempre que no repitas el mismo taller."],
         ["¿Qué datos me piden para inscribirme?", 
          "Tu nombre y apellido, DNI y tu correo electrónico de TUMO (@tumo.world o @tumo.ar)."],
         ["¿Qué pasa si un taller dice 'No disponible'?", 
