@@ -43,7 +43,7 @@ EXPECTED = {
                                                       ([L, X], "17 a 19 h"), ([M, J], "17 a 19 h")]),
     "crea-tu-propio-juego-de-mesa": (18, 4, [], [([L, J], "13 a 15 h")]),
     "arma-tu-cv-web": (18, 1, [], [([M], "9 a 13 h"), ([X], "15 a 19 h")]),
-    "adivinanza-de-palabras": (18, 1, ["programming"], [([L, X, J], "9 a 13 h"), ([L, M, J], "15 a 19 h")]),
+    "adivinanza-de-palabras": (18, 1, ["programming"], [([L, X, J], "9 a 12 h"), ([L, M, J], "16 a 19 h")]),
     "ilustradores-de-portadas": (18, 1, ["drawing"], [([L], "9 a 12 h")]),
     "taller-de-lettering": (18, 1, [], [([M, X], "9 a 12 h")]),
     "movimiento-infinito": (18, 1, ["drawing"], [([M, J], "16 a 19 h")]),

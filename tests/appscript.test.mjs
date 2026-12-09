@@ -190,11 +190,17 @@ test("should reject when the student already has another comision of the same la
   assert.equal(post({ ...base, dni: "40111111", comisionId: "tu-celular-tu-camara-profesional-2" }).status, "ya_inscripto");
 });
 
-test("should reject a third lab when the student already has two", () => {
+// Labs without requirements, from both weeks, one comision each
+const SIN_REQUISITO = [
+  "photozine-1", "tumo-sims-1", LETTERING, "hackea-al-chatbot-1", "edicion-de-trailers-1",
+  "desarrollo-de-proyectos-1", "creacion-de-mundos-im-posibles-1", "laboratorio-de-inventos-1",
+  "texturizado-de-objetos-1", "arma-tu-cv-web-1", "computer-vision-1", "hackathon-ia-1",
+];
+
+test("should reject an eleventh lab when the student already has ten", () => {
   const { post } = setup();
-  assert.equal(post({ ...base, dni: "40111111", comisionId: FOTO }).status, "ok");
-  assert.equal(post({ ...base, dni: "40111111", comisionId: LETTERING }).status, "ok");
-  assert.equal(post({ ...base, dni: "40111111", comisionId: "hackea-al-chatbot-1" }).status, "limite_alcanzado");
+  for (const id of SIN_REQUISITO.slice(0, 10)) assert.equal(post({ ...base, dni: "40111111", comisionId: id }).status, "ok");
+  assert.equal(post({ ...base, dni: "40111111", comisionId: SIN_REQUISITO[10] }).status, "limite_alcanzado");
 });
 
 test("should use catalog cupo and requirements when the client sends maxCupos or workshopKeys", () => {
@@ -249,37 +255,35 @@ test("should reject the 19th student of a week 9-10 lab", () => {
   assert.equal(post({ ...base, dni: "40777777", comisionId: "photozine-1" }).status, "no_disponible");
 });
 
-test("should allow two labs in total and reject a third in either week", () => {
-  for (const pair of [["photozine-1", "tumo-sims-1"], ["photozine-1", LETTERING], [LETTERING, "hackea-al-chatbot-1"]]) {
-    const { post, sheet } = setup();
-    const enroll = (comisionId) => post({ ...base, dni: "40777777", comisionId }).status;
-    for (const id of pair) assert.equal(enroll(id), "ok");
-    assert.equal(enroll("computer-vision-1"), "limite_alcanzado");
-    assert.equal(enroll("hackathon-ia-1"), "limite_alcanzado");
-    assert.equal(sheet.rows.length, 3);
-  }
+test("should allow ten labs in total and reject an eleventh in either week", () => {
+  const { post, sheet } = setup();
+  const enroll = (comisionId) => post({ ...base, dni: "40777777", comisionId }).status;
+  for (const id of SIN_REQUISITO.slice(0, 10)) assert.equal(enroll(id), "ok");
+  assert.equal(enroll("computer-vision-1"), "limite_alcanzado");
+  assert.equal(enroll("hackathon-ia-1"), "limite_alcanzado");
+  assert.equal(sheet.rows.length, 11);
 });
 
-test("should reject another lab when the student already had more than two", () => {
-  const ids = ["photozine-1", "tumo-sims-1", LETTERING, "hackea-al-chatbot-1"];
-  const rows = ids.map((id) => [new Date(), "X", "40777777", "x@tumo.world", id, "", "", "", id]);
+test("should reject another lab when the student already had more than ten", () => {
+  const rows = SIN_REQUISITO.slice(0, 11).map((id) => [new Date(), "X", "40777777", "x@tumo.world", id, "", "", "", id]);
   const { post } = setup({ inscriptos: [["h"], ...rows] });
-  assert.equal(post({ ...base, dni: "40777777", comisionId: "hackathon-ia-1" }).status, "limite_alcanzado");
+  assert.equal(post({ ...base, dni: "40777777", comisionId: "cine-y-musica-diseno-sonoro-1" }).status, "limite_alcanzado");
 });
 
 test("should count rows with an unknown comision", () => {
-  const old = ["viejo-1", "viejo-2"].map((id) => [new Date(), "X", "40777777", "x@tumo.world", id, "", "", "", id]);
+  const old = Array.from({ length: 10 }, (_, i) => `viejo-${i}`).map((id) => [new Date(), "X", "40777777", "x@tumo.world", id, "", "", "", id]);
   const { post } = setup({ inscriptos: [["h"], ...old] });
   assert.equal(post({ ...base, dni: "40777777", comisionId: "photozine-1" }).status, "limite_alcanzado");
   assert.equal(post({ ...base, dni: "40777777", comisionId: LETTERING }).status, "limite_alcanzado");
 });
 
-test("should allow both movies of the 2x1, each using one of the two places", () => {
+test("should allow both movies of the 2x1, each using one of the ten places", () => {
   const { post, sheet } = setup();
   const enroll = (comisionId) => post({ ...base, dni: "40777777", comisionId }).status;
   assert.equal(enroll("cine-2x1-despues-de-un-buen-dia"), "ok");
   assert.equal(enroll("cine-2x1-despues-de-un-buen-dia"), "ya_inscripto");
   assert.equal(enroll("cine-2x1-todo-el-ano-es-navidad"), "ok");
   assert.equal(sheet.rows[2][4], "2x1: Miércoles de Cine - Todo el año es Navidad");
-  assert.equal(enroll(LETTERING), "limite_alcanzado");
+  for (const id of SIN_REQUISITO.slice(0, 8)) assert.equal(enroll(id), "ok");
+  assert.equal(enroll(SIN_REQUISITO[8]), "limite_alcanzado");
 });

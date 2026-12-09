@@ -435,7 +435,7 @@ var CATALOGO = {
     "disciplina": "Programación",
     "dias": "Lun 14 y Mié 16 y Jue 17",
     "semana": "14-17",
-    "horario": "9 a 13 h",
+    "horario": "9 a 12 h",
     "cupo": 18,
     "requisitos": ["programming"],
     "requisitoTexto": "Programación I completado o en curso"
@@ -446,7 +446,7 @@ var CATALOGO = {
     "disciplina": "Programación",
     "dias": "Lun 14 y Mar 15 y Jue 17",
     "semana": "14-17",
-    "horario": "15 a 19 h",
+    "horario": "16 a 19 h",
     "cupo": 18,
     "requisitos": ["programming"],
     "requisitoTexto": "Programación I completado o en curso"

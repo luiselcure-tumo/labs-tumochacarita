@@ -597,7 +597,7 @@ window.RAW_DATA_DE_LABS = [
     "disciplina": "Programación",
     "descripcion": "Los tumonians recibirán una introducción a la programación orientada a objetos, programando un juego de adivinanza de palabras que pueden personalizan con sus propias pistas, imágenes y palabras.",
     "encuentros": 3,
-    "horasTotales": 12,
+    "horasTotales": 9,
     "minParticipantes": 1,
     "maxParticipantes": 18,
     "requisito": {
@@ -614,7 +614,7 @@ window.RAW_DATA_DE_LABS = [
           "Mié 16",
           "Jue 17"
         ],
-        "horario": "9 a 13 h"
+        "horario": "9 a 12 h"
       },
       {
         "id": "adivinanza-de-palabras-2",
@@ -623,7 +623,7 @@ window.RAW_DATA_DE_LABS = [
           "Mar 15",
           "Jue 17"
         ],
-        "horario": "15 a 19 h"
+        "horario": "16 a 19 h"
       }
     ]
   },
