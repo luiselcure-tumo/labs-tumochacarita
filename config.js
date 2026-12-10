@@ -191,7 +191,19 @@ function getInscriptosCount(comisionId, remoteCounts = null) {
     return getLocalInscripciones().filter(item => item.comisionId === comisionId).length;
 }
 
+// Same moment as INSCRIPCIONES_CIERRE in appScript.js (Argentina time)
+const INSCRIPCIONES_CIERRE = Date.parse("2026-12-11T12:00:00-03:00");
+
+function inscripcionesCerradas(now = Date.now()) {
+    return now >= INSCRIPCIONES_CIERRE;
+}
+
+function noDisponibleTexto() {
+    return inscripcionesCerradas() ? "Inscripciones cerradas" : "No disponible (Cupo lleno)";
+}
+
 function getComisionVacantes(comision, remoteCounts = null) {
+    if (inscripcionesCerradas()) return 0;
     return Math.max(0, comision.cupo - getInscriptosCount(comision.id, remoteCounts));
 }
 

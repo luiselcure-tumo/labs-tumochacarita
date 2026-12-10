@@ -140,11 +140,11 @@ function updateFormAvailability() {
 
     $("[data-chosen-cupos]").textContent = disponible
         ? `Vacantes: ${vacantes} de ${selectedComision.cupo}`
-        : "Cupo completo";
+        : (inscripcionesCerradas() ? "Inscripciones cerradas" : "Cupo completo");
     setFullAlert($("[data-chosen-full]"), !disponible);
 
     submit.disabled = !disponible;
-    submit.textContent = disponible ? "Enviar solicitud" : "No disponible (Cupo lleno)";
+    submit.textContent = disponible ? "Enviar solicitud" : noDisponibleTexto();
 }
 
 function updateComisionDisplay() {

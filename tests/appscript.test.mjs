@@ -40,9 +40,19 @@ const ALUMNOS = [
   ["1", "DNI", "40111111", "Aceptada"],
 ];
 
-function setup({ inscriptos = [], padronAvailable = true, ongoing = ONGOING } = {}) {
-  const sheet = makeSheet(inscriptos.map((r) => [...r]));
+// Clock fixed before or after the enrollment deadline, so results do not depend on the run date
+function clockAt(iso) {
+  const fixed = Date.parse(iso);
+  return class extends Date {
+    constructor(...args) { super(...(args.length ? args : [fixed])); }
+    static now() { return fixed; }
+  };
+}
+
+function setup({ inscriptos = [], padronAvailable = true, ongoing = ONGOING, now = "2026-12-11T11:59:00-03:00" } = {}) {
+  const sheet = { ...makeSheet(inscriptos.map((r) => [...r])), getName: () => "INSCRIPTOS" };
   const ctx = {
+    Date: clockAt(now),
     console: { error() {} },
     SpreadsheetApp: {
       getActiveSpreadsheet: () => ({
@@ -192,9 +202,9 @@ test("should reject when the student already has another comision of the same la
 
 // Labs without requirements, from both weeks, one comision each
 const SIN_REQUISITO = [
-  "photozine-1", "tumo-sims-1", LETTERING, "hackea-al-chatbot-1", "edicion-de-trailers-1",
+  "photozine-1", "tumo-sims-1", LETTERING, "hackea-al-chatbot-2", "edicion-de-trailers-1",
   "desarrollo-de-proyectos-1", "creacion-de-mundos-im-posibles-1", "laboratorio-de-inventos-1",
-  "texturizado-de-objetos-1", "arma-tu-cv-web-1", "computer-vision-1", "hackathon-ia-1",
+  "texturizado-de-objetos-1", "arma-tu-cv-web-1", "computer-vision-1", "hackathon-ia-3",
 ];
 
 test("should reject an eleventh lab when the student already has ten", () => {
@@ -286,4 +296,12 @@ test("should allow both movies of the 2x1, each using one of the ten places", ()
   assert.equal(sheet.rows[2][4], "2x1: Miércoles de Cine - Todo el año es Navidad");
   for (const id of SIN_REQUISITO.slice(0, 8)) assert.equal(enroll(id), "ok");
   assert.equal(enroll(SIN_REQUISITO[8]), "limite_alcanzado");
+});
+
+test("should reject every enrollment from Friday 11 December at 12 h", () => {
+  const antes = setup({ now: "2026-12-11T11:59:59-03:00" });
+  assert.equal(antes.post({ ...base, dni: "40444444", comisionId: LETTERING }).status, "ok");
+  const { post, sheet } = setup({ now: "2026-12-11T12:00:00-03:00" });
+  assert.equal(post({ ...base, dni: "40444444", comisionId: LETTERING }).status, "inscripciones_cerradas");
+  assert.equal(sheet.rows.length, 0);
 });

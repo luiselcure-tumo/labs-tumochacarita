@@ -13,6 +13,8 @@ var PADRON_CACHE_KEY = "padron_v3";
 var PADRON_CACHE_SECONDS = 600;
 var MAX_LABS_POR_ESTUDIANTE = 10;
 var DOMINIOS_CORREO = ["tumo.world", "tumo.ar"];
+// No enrollment is accepted from this moment on (Argentina time)
+var INSCRIPCIONES_CIERRE = new Date("2026-12-11T12:00:00-03:00");
 
 var COL = { fecha: 0, nombre: 1, dni: 2, correo: 3, taller: 4, dias: 5, horario: 6, disciplina: 7, comision: 8 };
 var HEADERS = ["Marca temporal", "Nombre y Apellido", "DNI", "Correo TUMO", "Flash Lab", "Días", "Horario", "Disciplina", "Comisión"];
@@ -224,6 +226,10 @@ function validarDatos(nombre, dni, correo, comision) {
 }
 
 function registrarInscripcion(params) {
+  if (new Date() >= INSCRIPCIONES_CIERRE) {
+    return jsonResponse({ status: "inscripciones_cerradas", message: "Las inscripciones cerraron el viernes 11 de diciembre a las 12 h." });
+  }
+
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) {
     return jsonResponse({ status: "busy", message: "El servidor está ocupado procesando otras inscripciones. Reintentá en unos segundos." });

@@ -291,7 +291,7 @@ function comisionButtonsHtml(lab, { showVacantes = false, selectable = false, se
         const vacantes = getComisionVacantes(c, remoteCounts);
         const full = !countsPending && vacantes === 0;
         let note = "";
-        if (full) note = "Cupo lleno";
+        if (full) note = inscripcionesCerradas() ? "Cerrada" : "Cupo lleno";
         else if (showVacantes && !countsPending) note = `${vacantes} ${vacantes === 1 ? "vacante" : "vacantes"}`;
         const inner = `
             <span class="card__com-num">${i + 1}</span>
@@ -304,7 +304,7 @@ function comisionButtonsHtml(lab, { showVacantes = false, selectable = false, se
             const checked = !full && c.id === selectedId;
             return `<button type="button" role="radio" class="card__com card__com--${i % 4}${full ? " is-full" : ""}"
                 data-comision="${escapeHtml(c.id)}" aria-checked="${checked}" ${full ? "disabled" : ""}
-                aria-label="Comisión ${i + 1}: ${escapeHtml(c.label)}${full ? ", cupo lleno" : ""}">${inner}</button>`;
+                aria-label="Comisión ${i + 1}: ${escapeHtml(c.label)}${full ? (inscripcionesCerradas() ? ", cerrada" : ", cupo lleno") : ""}">${inner}</button>`;
         }
         return full
             ? `<span class="card__com card__com--${i % 4} is-full" aria-disabled="true">${inner}</span>`
@@ -353,7 +353,7 @@ function renderCards() {
         // The form re-checks availability, so the link stays enabled while counts load
         const signupBtn = (countsPending || disponible)
             ? `<button type="button" class="btn card__btn" aria-haspopup="dialog">Inscribite</button>`
-            : `<button type="button" class="btn card__btn is-disabled" disabled aria-disabled="true">No disponible (Cupo lleno)</button>`;
+            : `<button type="button" class="btn card__btn is-disabled" disabled aria-disabled="true">${noDisponibleTexto()}</button>`;
 
         const classes = ["card", `card--${meta.slug}`];
         if (!countsPending && !disponible) classes.push("is-closed");
@@ -496,7 +496,7 @@ function updatePanelSignup(lab) {
     const cta = $("[data-lab-signup]");
     const disponible = countsPending || isLabAvailable(lab, remoteCounts);
     let text = "Inscribite";
-    if (!disponible) text = "No disponible (Cupo lleno)";
+    if (!disponible) text = noDisponibleTexto();
     else if (!panelComisionId) text = "Elegí una comisión para inscribirte";
 
     if (disponible && panelComisionId) {
@@ -753,9 +753,21 @@ function renderLearningLab(weekId) {
     if (location.hash === "#learning-lab") section.scrollIntoView();
 }
 
+// Shows the closed banner and reloads the page when the deadline passes while it is open
+function initCierreInscripciones() {
+    const banner = $("[data-inscripciones-cerradas]");
+    if (inscripcionesCerradas()) {
+        if (banner) banner.hidden = false;
+        return;
+    }
+    const ms = INSCRIPCIONES_CIERRE - Date.now();
+    if (ms < 2 ** 31 - 1) setTimeout(() => location.reload(), ms + 1000);
+}
+
 async function initCartelera() {
     const weekId = document.body.dataset.week;
     currentWeekId = weekId;
+    initCierreInscripciones();
     initPanel();
     initStatusChecker();
     renderLearningLab(weekId);

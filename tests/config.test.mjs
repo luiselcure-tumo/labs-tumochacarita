@@ -51,3 +51,10 @@ test("should share the lab id between the comisiones of any other lab", () => {
     for (const c of lab.comisiones) assert.equal(c.labId, lab.id);
   }
 });
+
+test("should close enrollment from Friday 11 December at 12 h Argentina time", () => {
+  const { ctx } = load([]);
+  assert.equal(ctx.inscripcionesCerradas(Date.parse("2026-12-11T11:59:59-03:00")), false);
+  assert.equal(ctx.inscripcionesCerradas(Date.parse("2026-12-11T12:00:00-03:00")), true);
+  assert.equal(ctx.inscripcionesCerradas(Date.parse("2026-12-11T15:00:00Z")), true);
+});
