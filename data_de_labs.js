@@ -28,7 +28,8 @@ window.RAW_DATA_DE_LABS = [
         "dias": [
           "Jue 17"
         ],
-        "horario": "9 a 12 h"
+        "horario": "9 a 12 h",
+        "cerrada": true
       },
       {
         "id": "tu-celular-tu-camara-profesional-3",
@@ -144,7 +145,8 @@ window.RAW_DATA_DE_LABS = [
         "dias": [
           "Mié 16"
         ],
-        "horario": "13 a 16 h"
+        "horario": "13 a 16 h",
+        "cerrada": true
       }
     ]
   },
@@ -170,7 +172,8 @@ window.RAW_DATA_DE_LABS = [
           "Lun 14",
           "Jue 17"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 11 h",
+        "cerrada": true
       },
       {
         "id": "del-meme-al-hit-2",
@@ -178,7 +181,8 @@ window.RAW_DATA_DE_LABS = [
           "Lun 14",
           "Jue 17"
         ],
-        "horario": "11 a 13 h"
+        "horario": "11 a 13 h",
+        "cerrada": true
       },
       {
         "id": "del-meme-al-hit-3",
@@ -194,6 +198,7 @@ window.RAW_DATA_DE_LABS = [
           "Mié 16"
         ],
         "horario": "9 a 13 h",
+        "cerrada": true,
         "encuentros": 1
       }
     ]
@@ -361,7 +366,8 @@ window.RAW_DATA_DE_LABS = [
         "dias": [
           "Jue 17"
         ],
-        "horario": "14 a 16 h"
+        "horario": "14 a 16 h",
+        "cerrada": true
       }
     ]
   },
@@ -384,7 +390,8 @@ window.RAW_DATA_DE_LABS = [
         "dias": [
           "Lun 14"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 11 h",
+        "cerrada": true
       },
       {
         "id": "hackea-al-chatbot-2",
@@ -421,14 +428,16 @@ window.RAW_DATA_DE_LABS = [
         "dias": [
           "Mar 15"
         ],
-        "horario": "11 a 13 h"
+        "horario": "11 a 13 h",
+        "cerrada": true
       },
       {
         "id": "hackathon-ia-2",
         "dias": [
           "Jue 17"
         ],
-        "horario": "11 a 13 h"
+        "horario": "11 a 13 h",
+        "cerrada": true
       },
       {
         "id": "hackathon-ia-3",
@@ -509,7 +518,8 @@ window.RAW_DATA_DE_LABS = [
           "Lun 14",
           "Jue 17"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 11 h",
+        "cerrada": true
       },
       {
         "id": "pelea-de-verano-ii-1",
@@ -533,7 +543,8 @@ window.RAW_DATA_DE_LABS = [
           "Mar 15",
           "Jue 17"
         ],
-        "horario": "17 a 19 h"
+        "horario": "17 a 19 h",
+        "cerrada": true
       }
     ]
   },

@@ -18,7 +18,7 @@ var CATALOGO = {
     "dias": "Jue 17",
     "semana": "14-17",
     "horario": "9 a 12 h",
-    "cupo": 14,
+    "cupo": 0,
     "requisitos": ["photography"],
     "requisitoTexto": "Foto I completado o en curso"
   },
@@ -84,7 +84,7 @@ var CATALOGO = {
     "dias": "Mié 16",
     "semana": "14-17",
     "horario": "13 a 16 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": ["music"],
     "requisitoTexto": "Música I completado o en curso"
   },
@@ -95,7 +95,7 @@ var CATALOGO = {
     "dias": "Lun 14 y Jue 17",
     "semana": "14-17",
     "horario": "9 a 11 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": ["music"],
     "requisitoTexto": "Música I completado o en curso"
   },
@@ -106,7 +106,7 @@ var CATALOGO = {
     "dias": "Lun 14 y Jue 17",
     "semana": "14-17",
     "horario": "11 a 13 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": ["music"],
     "requisitoTexto": "Música I completado o en curso"
   },
@@ -128,7 +128,7 @@ var CATALOGO = {
     "dias": "Mié 16",
     "semana": "14-17",
     "horario": "9 a 13 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": ["music"],
     "requisitoTexto": "Música I completado o en curso"
   },
@@ -238,7 +238,7 @@ var CATALOGO = {
     "dias": "Jue 17",
     "semana": "14-17",
     "horario": "14 a 16 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
@@ -249,7 +249,7 @@ var CATALOGO = {
     "dias": "Lun 14",
     "semana": "14-17",
     "horario": "9 a 11 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
@@ -282,7 +282,7 @@ var CATALOGO = {
     "dias": "Mar 15",
     "semana": "14-17",
     "horario": "11 a 13 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
@@ -293,7 +293,7 @@ var CATALOGO = {
     "dias": "Jue 17",
     "semana": "14-17",
     "horario": "11 a 13 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": [],
     "requisitoTexto": "Sin requisitos previos"
   },
@@ -359,7 +359,7 @@ var CATALOGO = {
     "dias": "Lun 14 y Jue 17",
     "semana": "14-17",
     "horario": "9 a 11 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": ["game_development"],
     "requisitoTexto": "Videojuegos I completado o en curso"
   },
@@ -392,7 +392,7 @@ var CATALOGO = {
     "dias": "Mar 15 y Jue 17",
     "semana": "14-17",
     "horario": "17 a 19 h",
-    "cupo": 18,
+    "cupo": 0,
     "requisitos": ["game_development"],
     "requisitoTexto": "Videojuegos I completado o en curso"
   },

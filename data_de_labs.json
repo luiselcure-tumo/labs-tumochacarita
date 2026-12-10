@@ -27,7 +27,8 @@
         "dias": [
           "Jue 17"
         ],
-        "horario": "9 a 12 h"
+        "horario": "9 a 12 h",
+        "cerrada": true
       },
       {
         "id": "tu-celular-tu-camara-profesional-3",
@@ -143,7 +144,8 @@
         "dias": [
           "Mié 16"
         ],
-        "horario": "13 a 16 h"
+        "horario": "13 a 16 h",
+        "cerrada": true
       }
     ]
   },
@@ -169,7 +171,8 @@
           "Lun 14",
           "Jue 17"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 11 h",
+        "cerrada": true
       },
       {
         "id": "del-meme-al-hit-2",
@@ -177,7 +180,8 @@
           "Lun 14",
           "Jue 17"
         ],
-        "horario": "11 a 13 h"
+        "horario": "11 a 13 h",
+        "cerrada": true
       },
       {
         "id": "del-meme-al-hit-3",
@@ -193,7 +197,8 @@
           "Mié 16"
         ],
         "horario": "9 a 13 h",
-        "encuentros": 1
+        "encuentros": 1,
+        "cerrada": true
       }
     ]
   },
@@ -360,7 +365,8 @@
         "dias": [
           "Jue 17"
         ],
-        "horario": "14 a 16 h"
+        "horario": "14 a 16 h",
+        "cerrada": true
       }
     ]
   },
@@ -383,7 +389,8 @@
         "dias": [
           "Lun 14"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 11 h",
+        "cerrada": true
       },
       {
         "id": "hackea-al-chatbot-2",
@@ -420,14 +427,16 @@
         "dias": [
           "Mar 15"
         ],
-        "horario": "11 a 13 h"
+        "horario": "11 a 13 h",
+        "cerrada": true
       },
       {
         "id": "hackathon-ia-2",
         "dias": [
           "Jue 17"
         ],
-        "horario": "11 a 13 h"
+        "horario": "11 a 13 h",
+        "cerrada": true
       },
       {
         "id": "hackathon-ia-3",
@@ -508,7 +517,8 @@
           "Lun 14",
           "Jue 17"
         ],
-        "horario": "9 a 11 h"
+        "horario": "9 a 11 h",
+        "cerrada": true
       },
       {
         "id": "pelea-de-verano-ii-1",
@@ -532,7 +542,8 @@
           "Mar 15",
           "Jue 17"
         ],
-        "horario": "17 a 19 h"
+        "horario": "17 a 19 h",
+        "cerrada": true
       }
     ]
   },

@@ -121,6 +121,8 @@ def validate(labs):
                 errors.append(f"{com['id']}: image {com['imagen']} not found")
             if lab.get("comisionesIndependientes") and not com.get("nombre"):
                 errors.append(f"{com['id']}: an independent comision needs a nombre")
+            if "cerrada" in com and not isinstance(com["cerrada"], bool):
+                errors.append(f"{com['id']}: cerrada must be true or false")
             if not com.get("horario"):
                 errors.append(f"{com['id']}: missing horario")
     return errors
@@ -139,7 +141,8 @@ def build_catalog(labs):
                 "dias": " y ".join(com["dias"]),
                 "semana": week_of(com["dias"]),
                 "horario": com["horario"],
-                "cupo": com.get("cupo", lab["maxParticipantes"]),
+                # A closed comision takes no new enrollments; its existing rows stay
+                "cupo": 0 if com.get("cerrada") else com.get("cupo", lab["maxParticipantes"]),
                 "requisitos": lab["requisito"]["workshops"],
                 "requisitoTexto": lab["requisito"]["texto"],
             }

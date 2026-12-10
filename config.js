@@ -302,7 +302,8 @@ function processRawLabs(rawList) {
             dias: c.dias,
             diasTexto: c.dias.join(" y "),
             horario: c.horario,
-            cupo: Number(c.cupo || item.maxParticipantes),
+            // A closed comision takes no new enrollments, as in build_labs.py
+            cupo: c.cerrada ? 0 : Number(c.cupo || item.maxParticipantes),
             label: `${c.nombre ? `${c.nombre} · ` : ""}${c.dias.join(" y ")} · ${c.horario.replace(/ h$/, " h")}`
         }));
 
